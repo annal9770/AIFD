@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Quiet Companion — How the African wildcat found its way indoors</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --indigo-twilight: #1E2436;
+      --indigo-deep: #141824;
+      --sunset-ochre: #E59A54;
+      --terracotta: #C86D44;
+      --golden-wheat: #F2C97D;
+      --creamy-linen: #FAF3E6;
+      --charcoal-ink: #2A211C;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: auto;
+      background-color: var(--indigo-deep);
+      color: var(--creamy-linen);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background-color: var(--indigo-deep);
+    }
+
+    h1, h2, h3, .font-serif-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #141824;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4A3E36;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--sunset-ochre);
+    }
+
+    /* Hero & Act 1 Sticky Viewport */
+    .hero-stage {
+      position: sticky;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #141824;
+    }
+
+    .hero-image-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      /* Cat's right eye (viewer's left eye) is positioned at ~42.8% X, ~48.5% Y */
+      transform-origin: 42.8% 48.5%;
+      will-change: transform, opacity;
+    }
+
+    .act1-image-layer {
+      position: absolute;
+      inset: -3%;
+      width: 106%;
+      height: 106%;
+      object-fit: cover;
+      object-position: center center;
+      will-change: transform, opacity;
+      opacity: 0;
+    }
+
+    /* Subtle warm dark vignette on the left middle so hero typography pops cleanly */
+    .hero-left-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(18, 22, 34, 0.84) 0%,
+        rgba(18, 22, 34, 0.56) 36%,
+        rgba(18, 22, 34, 0.12) 64%,
+        rgba(18, 22, 34, 0.25) 100%
+      );
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    /* Cell-shaded illustration card styling */
+    .story-beat-card {
+      background: rgba(250, 243, 230, 0.94);
+      color: var(--charcoal-ink);
+      border: 2.5px solid var(--charcoal-ink);
+      box-shadow: 6px 6px 0px var(--charcoal-ink);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .story-beat-card-dark {
+      background: rgba(26, 31, 46, 0.9);
+      color: var(--creamy-linen);
+      border: 2.5px solid #E59A54;
+      box-shadow: 6px 6px 0px rgba(12, 15, 24, 0.85);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Gentle floating animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    @keyframes emberPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.08); }
+    }
+    .ember-glow {
+      animation: emberPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes mrrpPop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+      20% { opacity: 1; transform: translateY(-4px) scale(1.05); }
+      80% { opacity: 1; transform: translateY(-8px) scale(1); }
+      100% { opacity: 0; transform: translateY(-16px) scale(0.95); }
+    }
+    .mrrp-active {
+      animation: mrrpPop 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Chapter indicator dots */
+    .nav-dot {
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-dot.active {
+      background-color: var(--sunset-ochre);
+      transform: scale(1.35);
+      box-shadow: 0 0 0 4px rgba(229, 154, 84, 0.25);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#E59A54] selection:text-[#1E2436]">
+
+  <!-- Floating Top Controls: Sound Toggle & Chapter Progress -->
+  <header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 py-4 md:px-10 pointer-events-none">
+    <!-- Subtle Era Pill -->
+    <div id="eraBadge" class="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#1E2436]/85 border border-[#E59A54]/40 text-[#FAF3E6] text-xs md:text-sm font-medium shadow-lg backdrop-blur-md transition-all duration-500">
+      <span id="eraDot" class="w-2.5 h-2.5 rounded-full bg-[#E59A54]"></span>
+      <span id="eraLabel">Prologue · The Gaze</span>
+    </div>
+
+    <!-- Right Controls: Ambient Audio & Quick Jump -->
+    <div class="pointer-events-auto flex items-center gap-3">
+      <button id="soundToggleBtn" type="button" aria-label="Toggle ambient soundscape" class="group flex items-center gap-2 px-4 py-2 rounded-full bg-[#1E2436]/85 hover:bg-[#2A324B] border border-[#E59A54]/40 text-[#FAF3E6] text-xs md:text-sm font-medium shadow-lg backdrop-blur-md transition-all cursor-pointer">
+        <svg id="soundIconOff" class="w-4 h-4 text-[#E59A54]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round"/>
+          <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round"/>
+        </svg>
+        <svg id="soundIconOn" class="w-4 h-4 text-[#F2C97D] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke-linecap="round"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round"/>
+        </svg>
+        <span id="soundLabel">Sound Off</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Right-Side Vertical Chapter Navigation Dots -->
+  <nav aria-label="Story Chapters" class="fixed right-4 md:right-7 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col items-center gap-3.5 p-2.5 rounded-full bg-[#1E2436]/75 border border-white/10 backdrop-blur-md">
+    <button data-target="heroTrack" class="nav-dot active w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white cursor-pointer" title="Prologue: The Quiet Companion"></button>
+    <button data-target="act1Anchor" class="nav-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white cursor-pointer" title="Act I: The Threshold Watchers"></button>
+    <button data-target="act2Section" class="nav-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white cursor-pointer" title="Act II: The Grain & The Crossing"></button>
+    <button data-target="act3Section" class="nav-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white cursor-pointer" title="Act III: The Temple & The Hearth"></button>
+    <button data-target="act4Section" class="nav-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white cursor-pointer" title="Act IV: The Ship’s Ratters"></button>
+    <button data-target="act5Section" class="nav-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white cursor-pointer" title="Act V: The Parlor & The Open Door"></button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- HERO + ACT 1 PINNED SCROLL TRACK (Zoom into Right Eye -> Act 1 Scene) -->
+  <!-- ===================================================================== -->
+  <section id="heroTrack" class="relative w-full" style="height: 360vh;">
+    <div id="act1Anchor" class="absolute" style="top: 62%;"></div>
+
+    <div class="hero-stage">
+      <!-- Layer 1: Act 1 Wide Landscape (revealed as we pass through the cat's right eye) -->
+      <img
+        id="act1Image"
+        src="act1.jfif"
+        alt="African wildcat sitting on a rocky ridge overlooking a Neolithic campfire at twilight"
+        class="act1-image-layer"
+        onerror="this.style.backgroundColor='#1E2436'"
+      />
+
+      <!-- Subtle warm campfire glow overlay on Act 1 -->
+      <div id="act1CampfireGlow" class="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-300" style="background: radial-gradient(circle at 27% 72%, rgba(242, 166, 73, 0.28) 0%, rgba(242, 166, 73, 0) 42%);"></div>
+
+      <!-- Foreground stylized swaying grass SVG overlay for Act 1 depth -->
+      <svg id="act1GrassParallax" class="absolute bottom-0 left-0 w-full h-44 md:h-64 pointer-events-none opacity-0" viewBox="0 0 1440 260" preserveAspectRatio="none">
+        <path d="M-20,260 Q30,130 95,60 Q65,155 45,260 Z" fill="#181B26" />
+        <path d="M40,260 Q110,115 180,45 Q135,150 110,260 Z" fill="#232634" />
+        <path d="M120,260 Q175,155 235,95 Q195,180 175,260 Z" fill="#181B26" />
+        <path d="M1230,260 Q1290,145 1355,75 Q1320,165 1295,260 Z" fill="#232634" />
+        <path d="M1310,260 Q1375,115 1445,35 Q1405,150 1380,260 Z" fill="#181B26" />
+        <path d="M1370,260 Q1420,160 1470,110 Q1440,185 1425,260 Z" fill="#2D2936" />
+      </svg>
+
+      <!-- Dark Pupil Transition Veil (bridges the peak zoom through the pupil cleanly) -->
+      <div id="pupilVeil" class="absolute inset-0 pointer-events-none opacity-0" style="background: radial-gradient(circle at 42.8% 48.5%, rgba(16, 14, 18, 0.96) 0%, rgba(20, 24, 36, 0.98) 65%);"></div>
+
+      <!-- Layer 2: Hero Close-up Centered Orange Tabby Cat -->
+      <img
+        id="heroCatImage"
+        src="hero.jfif"
+        alt="Close-up illustration of an orange tabby wildcat looking directly at the viewer at dusk"
+        class="hero-image-layer"
+        onerror="this.style.backgroundColor='#1E2436'"
+      />
+
+      <!-- Subtle left-side vignette for crisp legibility of the Hero Title -->
+      <div id="heroVignette" class="hero-left-vignette"></div>
+
+      <!-- HERO TITLE BLOCK: Positioned on the Left Middle -->
+      <div id="heroTitleBlock" class="absolute inset-0 flex items-center pointer-events-none px-6 sm:px-12 md:px-16 lg:px-24">
+        <div class="max-w-md lg:max-w-lg pointer-events-auto">
+          <p class="inline-block text-xs uppercase tracking-[0.22em] text-[#F2C97D] font-semibold mb-3 px-3 py-1 rounded-full bg-[#1E2436]/75 border border-[#F2C97D]/30">
+            An Interactive Illustrated Story
+          </p>
+          <h1 class="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-[#FAF3E6] leading-[1.08] tracking-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)]">
+            The Quiet Companion
+          </h1>
+          <p class="mt-4 text-base sm:text-lg lg:text-xl text-[#F5E6D3] font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
+            How the African wildcat found its way indoors
+          </p>
+
+          <!-- Scroll Cue -->
+          <div class="mt-8 flex items-center gap-3 text-sm text-[#F2C97D] font-medium animate-float-slow">
+            <span class="flex items-center justify-center w-8 h-8 rounded-full border border-[#F2C97D]/50 bg-[#1E2436]/70">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 5v14M19 12l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>Scroll to look closer</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT I NARRATIVE OVERLAY (Appears once zoomed through the eye into the wide desert scene) -->
+      <div id="act1Overlay" class="absolute inset-0 flex flex-col justify-between p-6 sm:p-12 md:p-16 pointer-events-none opacity-0 translate-y-6">
+        <div class="mt-14 max-w-md story-beat-card-dark p-6 sm:p-7 pointer-events-auto">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#F2C97D] mb-2">
+            <span>Act I</span>
+            <span>•</span>
+            <span>Neolithic Scrubland</span>
+          </div>
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#FAF3E6] mb-3">
+            The Threshold Watchers
+          </h2>
+          <p class="text-sm sm:text-base text-[#EAE0D5] leading-relaxed">
+            Before bowls and affection, there was only proximity. From the dry ridges of the Fertile Crescent, <em>Felis silvestris lybica</em> watched human campfires flicker in the dusk—a patient shadow keeping careful distance at the edge of the light.
+          </p>
+        </div>
+
+        <div class="self-end max-w-xs story-beat-card p-4 sm:p-5 pointer-events-auto">
+          <p class="text-xs sm:text-sm font-medium leading-relaxed text-[#2A211C]">
+            <span class="font-bold text-[#C86D44]">Self-Domestication:</span> Unlike dogs, wolves, or cattle, cats were never penned or herded. Only the boldest, calmest wildcats tolerated human scent.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ACT II: THE GRAIN & THE CROSSING (Fertile Crescent to Cyprus)         -->
+  <!-- ===================================================================== -->
+  <section id="act2Section" class="relative w-full py-24 md:py-36 px-4 sm:px-8 md:px-16 overflow-hidden" style="background: linear-gradient(180deg, #1E2436 0%, #3E312B 22%, #D99B52 55%, #2B4C65 100%);">
+    <div class="max-w-6xl mx-auto">
+      <!-- Act Header -->
+      <div class="max-w-2xl mb-12 md:mb-16">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-[#FAF3E6] text-[#2A211C] border-2 border-[#2A211C] mb-3">
+          Act II · ~10,000 – 9,500 Years Ago
+        </span>
+        <h2 class="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#FAF3E6] drop-shadow-sm">
+          The Grain &amp; The Crossing
+        </h2>
+      </div>
+
+      <!-- Two-Panel Cell-Shaded Illustrative Storyboard -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Panel A: The Mudbrick Granary SVG -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border-[3px] border-[#2A211C] shadow-[8px_8px_0px_#2A211C] bg-[#F5D08A]">
+          <svg viewBox="0 0 720 440" class="w-full h-auto block" role="img" aria-label="Cell-shaded illustration of a golden mudbrick granary with wheat sacks, tiny mice, and a curious tabby wildcat">
+            <!-- Warm Golden Sky & Wall -->
+            <rect width="720" height="440" fill="#F2C97D" />
+            <!-- Sunlit Diagonal Beam -->
+            <polygon points="0,0 380,0 560,440 0,440" fill="#F8DBA0" />
+            <!-- Mudbrick Archway Cutaway -->
+            <path d="M40,440 L40,140 Q40,55 130,55 L590,55 Q680,55 680,140 L680,440 Z" fill="#C86D44" stroke="#2A211C" stroke-width="4" />
+            <path d="M68,440 L68,150 Q68,85 145,85 L575,85 Q652,85 652,150 L652,440 Z" fill="#E59A54" stroke="#2A211C" stroke-width="3.5" />
+            <!-- Shadowed Interior Wall -->
+            <path d="M68,150 Q68,85 145,85 L575,85 Q652,85 652,150 L652,250 Q360,210 68,265 Z" fill="#B85D36" />
+
+            <!-- Golden Wheat Mound -->
+            <path d="M68,365 Q210,255 375,320 Q510,275 652,355 L652,440 L68,440 Z" fill="#F2C97D" stroke="#2A211C" stroke-width="3.5" />
+            <path d="M180,365 Q320,305 495,365 L652,355 L652,440 L150,440 Z" fill="#DDA74F" />
+
+            <!-- Clay Grain Jars (Amphorae) -->
+            <g transform="translate(115, 255)">
+              <ellipse cx="42" cy="82" rx="36" ry="48" fill="#A64B2A" stroke="#2A211C" stroke-width="3.5" />
+              <path d="M42,34 C62,34 78,55 78,82 C78,109 62,130 42,130 C52,108 52,56 42,34 Z" fill="#87381C" />
+              <rect x="24" y="20" width="36" height="18" rx="6" fill="#C86D44" stroke="#2A211C" stroke-width="3.5" />
+            </g>
+
+            <!-- Scurrying Cell-Shaded Mice (Animated slightly via JS) -->
+            <g id="granaryMouse1" transform="translate(275, 318)">
+              <ellipse cx="18" cy="12" rx="15" ry="9" fill="#7D746D" stroke="#2A211C" stroke-width="2.5" />
+              <circle cx="8" cy="6" r="5" fill="#9A8F87" stroke="#2A211C" stroke-width="2.5" />
+              <circle cx="3" cy="12" r="2" fill="#2A211C" />
+              <path d="M33,13 Q48,8 54,16" fill="none" stroke="#2A211C" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+            <g id="granaryMouse2" transform="translate(345, 342)">
+              <ellipse cx="16" cy="11" rx="13" ry="8" fill="#6E655F" stroke="#2A211C" stroke-width="2.5" />
+              <circle cx="7" cy="5" r="4.5" fill="#8C8179" stroke="#2A211C" stroke-width="2.5" />
+              <path d="M29,12 Q42,6 47,14" fill="none" stroke="#2A211C" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Curious Orange Tabby Wildcat Crouching on Grain Sack -->
+            <g transform="translate(445, 195)">
+              <!-- Flowy Tail -->
+              <path d="M125,115 Q168,95 162,55 Q158,35 144,44" fill="none" stroke="#2A211C" stroke-width="14" stroke-linecap="round" />
+              <path d="M125,115 Q168,95 162,55 Q158,35 144,44" fill="none" stroke="#E08444" stroke-width="8" stroke-linecap="round" />
+              <!-- Body -->
+              <path d="M35,125 Q32,78 78,74 Q122,72 132,118 L128,142 L32,142 Z" fill="#E89352" stroke="#2A211C" stroke-width="3.5" stroke-linejoin="round" />
+              <!-- Cell-Shaded Belly Shadow -->
+              <path d="M52,122 Q85,115 126,125 L124,140 L48,140 Z" fill="#C96F34" />
+              <!-- Tabby Stripes -->
+              <path d="M76,76 Q82,92 75,104 M94,76 Q100,92 93,104 M110,82 Q115,96 108,106" fill="none" stroke="#A84D1E" stroke-width="4" stroke-linecap="round" />
+              <!-- Head -->
+              <path d="M16,52 L10,22 L34,36 Q48,32 62,36 L84,20 L78,52 Q84,74 52,82 Q14,80 16,52 Z" fill="#E89352" stroke="#2A211C" stroke-width="3.5" stroke-linejoin="round" />
+              <!-- Ears Inner -->
+              <polygon points="16,44 14,29 28,38" fill="#F5C396" />
+              <polygon points="78,44 80,29 66,38" fill="#F5C396" />
+              <!-- Amber Eyes Looking at Mice -->
+              <ellipse cx="34" cy="56" rx="6" ry="7" fill="#F7C844" stroke="#2A211C" stroke-width="2" />
+              <ellipse cx="32" cy="56" rx="2.2" ry="5" fill="#2A211C" />
+              <ellipse cx="58" cy="56" rx="6" ry="7" fill="#F7C844" stroke="#2A211C" stroke-width="2" />
+              <ellipse cx="56" cy="56" rx="2.2" ry="5" fill="#2A211C" />
+              <!-- Nose & Whiskers -->
+              <polygon points="42,65 48,65 45,69" fill="#C86D44" />
+              <path d="M22,64 L4,61 M22,69 L5,72 M68,64 L86,61 M68,69 L85,72" stroke="#2A211C" stroke-width="2" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Copy Card -->
+        <div class="lg:col-span-5 story-beat-card p-7 sm:p-9">
+          <p class="text-xs font-bold uppercase tracking-widest text-[#C86D44] mb-2">
+            A Mutual Pact
+          </p>
+          <h3 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A211C] mb-4">
+            Wheat Drew Mice; Mice Drew the Hunter
+          </h3>
+          <p class="text-base text-[#3D312A] leading-relaxed mb-4">
+            When early farmers began storing harvested grain in mudbrick bins, house mice moved in by the thousands. For the African wildcat, human settlements became effortless hunting grounds.
+          </p>
+          <p class="text-base text-[#3D312A] leading-relaxed">
+            Farmers welcomed the silent pest-controllers—and by <strong>9,500 years ago</strong>, seafarers carried a tamed wildcat across open Mediterranean waters to <strong>Cyprus</strong>, where it was buried tenderly beside a human with seashells and polished stones.
+          </p>
+        </div>
+      </div>
+
+      <!-- Panel B: Horizontal Scroll Sea Crossing to Cyprus -->
+      <div class="mt-14 rounded-3xl overflow-hidden border-[3px] border-[#2A211C] shadow-[8px_8px_0px_#2A211C] bg-[#24435C]">
+        <svg viewBox="0 0 1100 280" class="w-full h-auto block" role="img" aria-label="Stylized Mediterranean boat carrying a human and cat across cell-shaded waves toward Cyprus">
+          <!-- Twilight Sea Sky -->
+          <rect width="1100" height="280" fill="#2B4C65" />
+          <circle cx="880" cy="82" r="44" fill="#F2C97D" opacity="0.9" />
+          <!-- Distant Cyprus Island Silhouette -->
+          <path d="M760,185 Q845,115 955,140 Q1035,118 1100,165 L1100,200 L760,200 Z" fill="#3B627E" stroke="#2A211C" stroke-width="3" />
+
+          <!-- Back Waves -->
+          <path d="M0,185 Q90,165 180,185 T360,185 T540,185 T720,185 T900,185 T1100,185 L1100,280 L0,280 Z" fill="#1F394D" stroke="#2A211C" stroke-width="3" />
+
+          <!-- Wooden Neolithic Boat (Pans horizontally with scroll) -->
+          <g id="cyprusBoatGroup" transform="translate(260, 102)">
+            <!-- Hull -->
+            <path d="M10,65 Q115,112 230,65 L205,98 Q115,124 35,98 Z" fill="#C86D44" stroke="#2A211C" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M35,84 Q115,108 205,84 L205,98 Q115,124 35,98 Z" fill="#9B4B28" />
+            <!-- Seated Sailor Silhouette -->
+            <path d="M82,76 Q82,36 105,36 Q124,36 124,76 Z" fill="#FAF3E6" stroke="#2A211C" stroke-width="3" />
+            <circle cx="104" cy="22" r="13" fill="#E59A54" stroke="#2A211C" stroke-width="3" />
+            <!-- Cat Sitting Proudly at the Bow -->
+            <path d="M156,76 Q155,48 170,46 Q183,46 184,76 Z" fill="#E89352" stroke="#2A211C" stroke-width="3" />
+            <path d="M159,46 L157,33 L166,40 L174,40 L182,33 L180,46 Z" fill="#E89352" stroke="#2A211C" stroke-width="3" stroke-linejoin="round" />
+          </g>
+
+          <!-- Foreground Cell-Shaded Waves -->
+          <path d="M-40,210 Q75,188 190,210 T420,210 T650,210 T880,210 T1140,210 L1140,280 L-40,280 Z" fill="#172B3B" stroke="#2A211C" stroke-width="3" />
+          <path d="M40,235 Q120,224 200,235 M440,242 Q530,230 620,242 M790,232 Q880,220 970,232" fill="none" stroke="#76A5C4" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ACT III: THE TEMPLE & THE HEARTH (Ancient Egypt, ~3,500 BP)           -->
+  <!-- ===================================================================== -->
+  <section id="act3Section" class="relative w-full py-24 md:py-36 px-4 sm:px-8 md:px-16 overflow-hidden" style="background: linear-gradient(180deg, #F4E6CC 0%, #EAD4AC 100%); color: #2A211C;">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-[#26466D] text-[#FAF3E6] border-2 border-[#2A211C] mb-3">
+            Act III · Ancient Egypt (~3,500 Years Ago)
+          </span>
+          <h2 class="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#2A211C]">
+            The Temple &amp; The Hearth
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base font-medium text-[#5A483C] max-w-md">
+          In ancient Egypt, cats were simply called <em>Miw</em>—“he or she who mews”—and revered as living emblems of grace, protection, and the goddess Bastet.
+        </p>
+      </div>
+
+      <!-- Split Scene: Sacred Pedestal -> Cozy Domestic Chair -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 order-2 lg:order-1 story-beat-card p-7 sm:p-9 bg-[#FAF3E6]">
+          <p class="text-xs font-bold uppercase tracking-widest text-[#26466D] mb-2">
+            From Deity to Family
+          </p>
+          <h3 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A211C] mb-4">
+            Stepping Into the Shadow of the Chair
+          </h3>
+          <p class="text-base text-[#3D312A] leading-relaxed mb-4">
+            Temple sculptures cast the cat in bronze and gold leaf, adorned with lapis lazuli earrings. Yet tomb paintings tell an even warmer story: cats curled beneath wooden dining chairs, nibbling fish scraps and wearing tiny collars.
+          </p>
+          <p class="text-base text-[#3D312A] leading-relaxed">
+            For the first time, the hunter moved fully indoors—trading desert heat for cool limestone floors and human companionship.
+          </p>
+        </div>
+
+        <!-- Cell-Shaded Egyptian Split Illustration -->
+        <div class="lg:col-span-7 order-1 lg:order-2 rounded-3xl overflow-hidden border-[3px] border-[#2A211C] shadow-[8px_8px_0px_#2A211C] bg-[#FAF0DC]">
+          <svg viewBox="0 0 720 450" class="w-full h-auto block" role="img" aria-label="Split cell-shaded illustration showing a sacred gold-collared Egyptian cat on the left and a cozy tabby curled under a wooden chair on the right">
+            <!-- Left Half: Sunlit Limestone Temple -->
+            <rect x="0" y="0" width="360" height="450" fill="#F5E3C1" />
+            <!-- Temple Columns -->
+            <rect x="35" y="0" width="48" height="390" fill="#E6CCA0" stroke="#2A211C" stroke-width="3" />
+            <rect x="265" y="0" width="48" height="390" fill="#E6CCA0" stroke="#2A211C" stroke-width="3" />
+            <!-- Sun Disc -->
+            <circle cx="178" cy="95" r="46" fill="#E59A54" stroke="#2A211C" stroke-width="3" />
+
+            <!-- Sacred Bastet Statue Silhouette on Pedestal -->
+            <rect x="115" y="325" width="126" height="65" rx="6" fill="#D4AF37" stroke="#2A211C" stroke-width="3.5" />
+            <rect x="132" y="340" width="92" height="35" fill="#26466D" stroke="#2A211C" stroke-width="2.5" />
+            <!-- Regal Seated Cat -->
+            <path d="M154,325 L158,215 Q160,192 178,192 Q196,192 198,215 L204,325 Z" fill="#2A211C" />
+            <!-- Head & Tall Ears -->
+            <path d="M158,196 L156,154 L170,174 L186,174 L200,154 L198,196 Q198,214 178,214 Q158,214 158,196 Z" fill="#2A211C" />
+            <!-- Gold & Lapis Collar -->
+            <path d="M158,216 Q178,232 198,216" fill="none" stroke="#D4AF37" stroke-width="8" stroke-linecap="round" />
+            <path d="M161,223 Q178,237 195,223" fill="none" stroke="#26466D" stroke-width="4" stroke-linecap="round" />
+            <!-- Gold Earring -->
+            <circle cx="163" cy="178" r="5" fill="none" stroke="#D4AF37" stroke-width="2.5" />
+
+            <!-- Divider Line -->
+            <line x1="360" y1="0" x2="360" y2="450" stroke="#2A211C" stroke-width="4" />
+
+            <!-- Right Half: Warm Shadowed Domestic Hearth -->
+            <rect x="360" y="0" width="360" height="450" fill="#DFC298" />
+            <!-- Warm Hearth Glow -->
+            <path d="M360,120 L720,40 L720,450 L360,450 Z" fill="#EBD3AE" />
+
+            <!-- Stylized Egyptian Wooden Chair -->
+            <path d="M430,115 L455,115 L468,285 L635,285 L635,308 L445,308 Z" fill="#9E522B" stroke="#2A211C" stroke-width="3.5" stroke-linejoin="round" />
+            <!-- Chair Legs -->
+            <rect x="455" y="308" width="18" height="82" fill="#7D3E1E" stroke="#2A211C" stroke-width="3" />
+            <rect x="605" y="308" width="18" height="82" fill="#7D3E1E" stroke="#2A211C" stroke-width="3" />
+
+            <!-- Cozy Orange Tabby Curled Under the Chair -->
+            <g transform="translate(488, 326)">
+              <ellipse cx="55" cy="38" rx="52" ry="26" fill="#E89352" stroke="#2A211C" stroke-width="3.5" />
+              <path d="M25,44 Q58,34 95,46 Q82,62 45,62 Q22,60 25,44 Z" fill="#C96F34" />
+              <!-- Peaceful Sleeping Head -->
+              <circle cx="28" cy="32" r="20" fill="#E89352" stroke="#2A211C" stroke-width="3.5" />
+              <polygon points="12,20 10,6 23,14" fill="#E89352" stroke="#2A211C" stroke-width="3" stroke-linejoin="round" />
+              <polygon points="34,14 44,5 44,20" fill="#E89352" stroke="#2A211C" stroke-width="3" stroke-linejoin="round" />
+              <!-- Happy Closed Eyes -->
+              <path d="M17,31 Q22,35 26,31 M31,31 Q36,35 40,31" fill="none" stroke="#2A211C" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Pink Nose -->
+              <circle cx="28" cy="36" r="2.5" fill="#C86D44" />
+            </g>
+
+            <!-- Limestone Floor -->
+            <rect x="0" y="390" width="720" height="60" fill="#C8AD82" stroke="#2A211C" stroke-width="3.5" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ACT IV: THE SHIP'S RATTERS (Roman & Viking Trade Routes)              -->
+  <!-- ===================================================================== -->
+  <section id="act4Section" class="relative w-full py-24 md:py-36 px-4 sm:px-8 md:px-16 overflow-hidden" style="background: linear-gradient(180deg, #2C221E 0%, #1C191A 100%); color: #FAF3E6;">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-[#E59A54] text-[#1E2436] border-2 border-[#141824] mb-3">
+          Act IV · Roman &amp; Viking Trade Routes
+        </span>
+        <h2 class="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#FAF3E6]">
+          The Ship’s Ratters
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Below-Deck Swaying Lantern Illustration -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border-[3px] border-[#E59A54]/70 shadow-[8px_8px_0px_#0D0F14] bg-[#261D19]">
+          <svg viewBox="0 0 720 440" class="w-full h-auto block" role="img" aria-label="Cozy cell-shaded below-deck ship scene with swaying amber lantern, wooden cargo barrels, and a confident tabby cat">
+            <!-- Timber Hull Planks -->
+            <rect width="720" height="440" fill="#362721" />
+            <line x1="0" y1="90" x2="720" y2="90" stroke="#241915" stroke-width="4" />
+            <line x1="0" y1="180" x2="720" y2="180" stroke="#241915" stroke-width="4" />
+            <line x1="0" y1="270" x2="720" y2="270" stroke="#241915" stroke-width="4" />
+            <line x1="0" y1="360" x2="720" y2="360" stroke="#241915" stroke-width="4" />
+
+            <!-- Porthole Showing Starry Ocean Night -->
+            <circle cx="145" cy="145" r="54" fill="#1E2B3C" stroke="#241915" stroke-width="8" />
+            <circle cx="145" cy="145" r="54" fill="none" stroke="#8C6239" stroke-width="4" />
+            <path d="M93,155 Q120,145 145,155 T197,155 L197,199 L93,199 Z" fill="#2B4C65" />
+            <circle cx="130" cy="122" r="2" fill="#FAF3E6" />
+            <circle cx="164" cy="115" r="2.5" fill="#F2C97D" />
+
+            <!-- Swinging Lantern Group (driven by scroll velocity in JS) -->
+            <g id="shipLanternGroup" style="transform-origin: 485px 0px;">
+              <!-- Warm Lantern Cone Glow -->
+              <polygon points="485,95 270,440 690,440" fill="#F2C97D" opacity="0.16" />
+              <line x1="485" y1="0" x2="485" y2="62" stroke="#1A1310" stroke-width="4" />
+              <rect x="466" y="62" width="38" height="48" rx="8" fill="#F5B841" stroke="#1A1310" stroke-width="3.5" />
+              <rect x="460" y="56" width="50" height="10" rx="4" fill="#6E472B" stroke="#1A1310" stroke-width="3" />
+              <rect x="460" y="108" width="50" height="10" rx="4" fill="#6E472B" stroke="#1A1310" stroke-width="3" />
+            </g>
+
+            <!-- Cargo Crates & Oak Barrels -->
+            <rect x="75" y="275" width="155" height="125" rx="8" fill="#7A4E2D" stroke="#1A1310" stroke-width="3.5" />
+            <line x1="75" y1="275" x2="230" y2="400" stroke="#59371E" stroke-width="5" />
+            <rect x="470" y="255" width="175" height="145" rx="10" fill="#8C5932" stroke="#1A1310" stroke-width="3.5" />
+            <line x1="470" y1="305" x2="645" y2="305" stroke="#1A1310" stroke-width="3" />
+            <line x1="470" y1="355" x2="645" y2="355" stroke="#1A1310" stroke-width="3" />
+
+            <!-- Confident Ship's Cat Perched on Cargo Crate -->
+            <g transform="translate(505, 132)">
+              <!-- Tail -->
+              <path d="M98,108 Q132,96 126,64" fill="none" stroke="#1A1310" stroke-width="13" stroke-linecap="round" />
+              <path d="M98,108 Q132,96 126,64" fill="none" stroke="#D97B38" stroke-width="7" stroke-linecap="round" />
+              <!-- Seated Body -->
+              <path d="M35,123 Q36,68 68,66 Q98,66 102,123 Z" fill="#E89352" stroke="#1A1310" stroke-width="3.5" />
+              <!-- Blotched Tabby Swirl Pattern (medieval genetic trait!) -->
+              <circle cx="72" cy="96" r="13" fill="none" stroke="#9E471B" stroke-width="4" />
+              <!-- Head -->
+              <path d="M40,46 L37,20 L54,32 Q66,29 78,32 L95,20 L92,46 Q96,66 66,70 Q36,66 40,46 Z" fill="#E89352" stroke="#1A1310" stroke-width="3.5" stroke-linejoin="round" />
+              <!-- Bright Lantern-Lit Eyes -->
+              <circle cx="54" cy="48" r="5.5" fill="#F7C844" stroke="#1A1310" stroke-width="2" />
+              <circle cx="54" cy="48" r="2.2" fill="#1A1310" />
+              <circle cx="78" cy="48" r="5.5" fill="#F7C844" stroke="#1A1310" stroke-width="2" />
+              <circle cx="78" cy="48" r="2.2" fill="#1A1310" />
+              <polygon points="63,56 69,56 66,60" fill="#C86D44" />
+            </g>
+
+            <!-- Deck Floor -->
+            <rect x="0" y="400" width="720" height="40" fill="#241915" />
+          </svg>
+        </div>
+
+        <!-- Copy Card -->
+        <div class="lg:col-span-5 story-beat-card-dark p-7 sm:p-9">
+          <p class="text-xs font-bold uppercase tracking-widest text-[#F2C97D] mb-2">
+            Voyagers of the Hold
+          </p>
+          <h3 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#FAF3E6] mb-4">
+            Guardians of Rigging and Rations
+          </h3>
+          <p class="text-base text-[#E4DAD0] leading-relaxed mb-4">
+            Wherever human trade routes reached—across the Roman Empire, along the Silk Road, and aboard Viking longboats—cats sailed as indispensable crewmates, protecting vital grain stores and rope rigging from gnawing stowaways.
+          </p>
+          <p class="text-base text-[#E4DAD0] leading-relaxed">
+            Ancient DNA shows that the classic <strong>blotched tabby coat</strong> only emerged in the Middle Ages—spreading rapidly from port to port as humans selected cats for companionship as much as skill.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ACT V: THE PARLOR & THE OPEN DOOR (Modern Domestic Interior)          -->
+  <!-- ===================================================================== -->
+  <section id="act5Section" class="relative w-full py-24 md:py-36 px-4 sm:px-8 md:px-16 overflow-hidden" style="background: linear-gradient(180deg, #FAF3E6 0%, #F3E5CE 100%); color: #2A211C;">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-[#C86D44] text-[#FAF3E6] border-2 border-[#2A211C] mb-3">
+          Act V · Today
+        </span>
+        <h2 class="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#2A211C]">
+          The Parlor &amp; The Open Door
+        </h2>
+      </div>
+
+      <!-- Interactive Sunbeam Sofa Illustration -->
+      <div class="relative rounded-3xl overflow-hidden border-[3px] border-[#2A211C] shadow-[10px_10px_0px_#2A211C] bg-[#FDF9F2]">
+        <!-- Interactive "mrrp" Speech Bubble -->
+        <div id="mrrpBubble" class="pointer-events-none opacity-0 absolute top-10 right-1/4 sm:right-1/3 z-20 px-4 py-2 rounded-2xl bg-[#FAF3E6] border-2 border-[#2A211C] shadow-[4px_4px_0px_#2A211C] font-serif-editorial italic font-bold text-lg text-[#C86D44]">
+          mrrp~ ♥
+        </div>
+
+        <svg id="modernCatScene" viewBox="0 0 900 430" class="w-full h-auto block cursor-pointer" role="button" tabindex="0" aria-label="Interactive illustration of a cozy orange tabby curled in a sunbeam on a modern sofa. Click or tap to hear a gentle purr.">
+          <!-- Clean Off-White Living Room Wall -->
+          <rect width="900" height="430" fill="#FAF4E8" />
+
+          <!-- Tall Modern Window -->
+          <rect x="540" y="32" width="230" height="230" rx="14" fill="#DCE9F2" stroke="#2A211C" stroke-width="3.5" />
+          <line x1="655" y1="32" x2="655" y2="262" stroke="#2A211C" stroke-width="3.5" />
+          <line x1="540" y1="147" x2="770" y2="147" stroke="#2A211C" stroke-width="3.5" />
+          <!-- Potted Monstera / Houseplant -->
+          <rect x="115" y="235" width="54" height="58" rx="8" fill="#C86D44" stroke="#2A211C" stroke-width="3" />
+          <path d="M142,235 Q110,185 88,195 Q115,215 142,235 Z" fill="#5D8A66" stroke="#2A211C" stroke-width="2.5" />
+          <path d="M142,235 Q145,165 168,170 Q162,205 142,235 Z" fill="#4A7352" stroke="#2A211C" stroke-width="2.5" />
+          <path d="M142,235 Q182,190 198,205 Q172,222 142,235 Z" fill="#5D8A66" stroke="#2A211C" stroke-width="2.5" />
+
+          <!-- Warm Diagonal Golden Sunbeam Patch -->
+          <polygon points="540,32 770,32 610,430 290,430" fill="#F6CF7E" opacity="0.45" />
+
+          <!-- Cozy Terracotta & Linen Sofa -->
+          <rect x="210" y="210" width="480" height="145" rx="26" fill="#D9825B" stroke="#2A211C" stroke-width="3.5" />
+          <!-- Sofa Cushions -->
+          <rect x="245" y="268" width="205" height="56" rx="14" fill="#E59A54" stroke="#2A211C" stroke-width="3" />
+          <rect x="450" y="268" width="205" height="56" rx="14" fill="#E59A54" stroke="#2A211C" stroke-width="3" />
+          <!-- Armrests -->
+          <rect x="195" y="242" width="48" height="113" rx="18" fill="#C86D44" stroke="#2A211C" stroke-width="3.5" />
+          <rect x="657" y="242" width="48" height="113" rx="18" fill="#C86D44" stroke="#2A211C" stroke-width="3.5" />
+          <!-- Wooden Sofa Legs -->
+          <rect x="235" y="355" width="16" height="32" rx="4" fill="#593A27" stroke="#2A211C" stroke-width="3" />
+          <rect x="649" y="355" width="16" height="32" rx="4" fill="#593A27" stroke="#2A211C" stroke-width="3" />
+
+          <!-- Curled Orange Tabby Bathed in the Sunbeam -->
+          <g id="curledSofaCat" transform="translate(465, 212)">
+            <!-- Soft Warm Aura -->
+            <ellipse cx="75" cy="42" rx="74" ry="38" fill="#F2C97D" opacity="0.55" />
+            <!-- Curled Body -->
+            <ellipse cx="74" cy="40" rx="58" ry="29" fill="#E89352" stroke="#2A211C" stroke-width="3.5" />
+            <!-- Tabby Stripes -->
+            <path d="M58,14 Q65,26 58,36 M76,13 Q83,25 76,35 M94,16 Q100,27 93,37" fill="none" stroke="#B55624" stroke-width="4" stroke-linecap="round" />
+            <!-- Tail Wrapped Around -->
+            <path d="M124,44 Q112,68 68,66 Q38,65 34,54" fill="none" stroke="#2A211C" stroke-width="12" stroke-linecap="round" />
+            <path d="M124,44 Q112,68 68,66 Q38,65 34,54" fill="none" stroke="#E08444" stroke-width="6.5" stroke-linecap="round" />
+            <!-- Peaceful Head Resting on Paws -->
+            <circle cx="36" cy="34" r="23" fill="#E89352" stroke="#2A211C" stroke-width="3.5" />
+            <polygon points="18,20 15,4 30,13" fill="#E89352" stroke="#2A211C" stroke-width="3" stroke-linejoin="round" />
+            <polygon points="42,13 55,4 54,20" fill="#E89352" stroke="#2A211C" stroke-width="3" stroke-linejoin="round" />
+            <!-- Content Closed Eyes -->
+            <path d="M23,33 Q29,38 34,33 M39,33 Q45,38 50,33" fill="none" stroke="#2A211C" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="36" cy="39" r="2.8" fill="#C86D44" />
+            <!-- Whiskers -->
+            <path d="M16,37 L2,34 M16,42 L3,45 M56,37 L70,34 M56,42 L69,45" stroke="#2A211C" stroke-width="2" stroke-linecap="round" />
+          </g>
+
+          <!-- Warm Wooden Floor -->
+          <rect x="0" y="387" width="900" height="43" fill="#DEC196" stroke="#2A211C" stroke-width="3.5" />
+        </svg>
+      </div>
+
+      <!-- Final Closing Beat & Interactive Prompt -->
+      <div class="mt-10 story-beat-card p-8 sm:p-10 text-center max-w-3xl mx-auto">
+        <p class="font-serif-editorial text-xl sm:text-2xl md:text-3xl font-semibold text-[#2A211C] leading-snug mb-4">
+          “Ten thousand years later, their genome has barely changed. They never truly surrendered the wild—they simply decided your sofa was worth staying for.”
+        </p>
+        <p class="text-sm sm:text-base text-[#5A483C] mb-7">
+          Tap or click the sleeping tabby above to say hello, or return to the threshold to begin again.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button id="petCatBtn" type="button" class="px-6 py-3 rounded-full bg-[#C86D44] hover:bg-[#B55C35] text-[#FAF3E6] font-semibold text-sm border-2 border-[#2A211C] shadow-[4px_4px_0px_#2A211C] active:translate-y-0.5 transition-all cursor-pointer">
+            Pet the Cat ♥
+          </button>
+          <button id="backToTopBtn" type="button" class="px-6 py-3 rounded-full bg-[#FAF3E6] hover:bg-[#F2C97D] text-[#2A211C] font-semibold text-sm border-2 border-[#2A211C] shadow-[4px_4px_0px_#2A211C] active:translate-y-0.5 transition-all cursor-pointer">
+            ↑ Return to the Beginning
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Colophon Footer -->
+  <footer class="py-10 px-6 text-center text-xs sm:text-sm text-[#B8A99A] bg-[#141824] border-t border-white/10">
+    <p class="font-serif-editorial text-[#FAF3E6] text-base mb-1">The Quiet Companion</p>
+    <p>An interactive evolutionary story of <em>Felis silvestris lybica</em> · Scroll-driven illustration &amp; synthesized soundscape.</p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // DOM References
+      const heroTrack = document.getElementById('heroTrack');
+      const heroCatImage = document.getElementById('heroCatImage');
+      const heroVignette = document.getElementById('heroVignette');
+      const heroTitleBlock = document.getElementById('heroTitleBlock');
+      const pupilVeil = document.getElementById('pupilVeil');
+      const act1Image = document.getElementById('act1Image');
+      const act1CampfireGlow = document.getElementById('act1CampfireGlow');
+      const act1GrassParallax = document.getElementById('act1GrassParallax');
+      const act1Overlay = document.getElementById('act1Overlay');
+
+      const cyprusBoatGroup = document.getElementById('cyprusBoatGroup');
+      const granaryMouse1 = document.getElementById('granaryMouse1');
+      const granaryMouse2 = document.getElementById('granaryMouse2');
+      const shipLanternGroup = document.getElementById('shipLanternGroup');
+
+      const eraLabel = document.getElementById('eraLabel');
+      const eraDot = document.getElementById('eraDot');
+      const navDots = Array.from(document.querySelectorAll('.nav-dot'));
+
+      const act2Section = document.getElementById('act2Section');
+      const act3Section = document.getElementById('act3Section');
+      const act4Section = document.getElementById('act4Section');
+      const act5Section = document.getElementById('act5Section');
+
+      // Smooth Lerp Scroll State
+      let currentScroll = window.scrollY;
+      let targetScroll = window.scrollY;
+      let lastScroll = window.scrollY;
+      let scrollVelocity = 0;
+
+      // Utility clamp & smoothstep
+      function clamp(val, min, max) {
+        return Math.min(Math.max(val, min), max);
+      }
+
+      function smoothstep(edge0, edge1, x) {
+        const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+        return t * t * (3 - 2 * t);
+      }
+
+      // =========================================================================
+      // Synthesized Web Audio Ambient Soundscape (Zero External Audio Dependencies)
+      // =========================================================================
+      let audioCtx = null;
+      let isSoundEnabled = false;
+      let masterGain = null;
+      let purrGain = null;
+      let windGain = null;
+      let activeEraIndex = 0;
+
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIconOff = document.getElementById('soundIconOff');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundLabel = document.getElementById('soundLabel');
+
+      function initWebAudio() {
+        if (audioCtx) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.001;
+        masterGain.connect(audioCtx.destination);
+
+        // 1. Warm Filtered Wind / Ocean Noise Bed
+        const bufferSize = audioCtx.sampleRate * 3;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          output[i] = (b0 + b1 + b2 + white * 0.18) * 0.4;
+        }
+
+        const whiteNoise = audioCtx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+        whiteNoise.loop = true;
+
+        const windFilter = audioCtx.createBiquadFilter();
+        windFilter.type = 'lowpass';
+        windFilter.frequency.value = 340;
+
+        windGain = audioCtx.createGain();
+        windGain.gain.value = 0.25;
+
+        whiteNoise.connect(windFilter);
+        windFilter.connect(windGain);
+        windGain.connect(masterGain);
+        whiteNoise.start();
+
+        // 2. Soft Low-Frequency Purr Synth (26Hz rhythmic amplitude modulation)
+        const purrOsc = audioCtx.createOscillator();
+        purrOsc.type = 'triangle';
+        purrOsc.frequency.value = 28;
+
+        const purrLfo = audioCtx.createOscillator();
+        purrLfo.type = 'sine';
+        purrLfo.frequency.value = 2.1; // Gentle breathing cadence
+
+        const purrLfoGain = audioCtx.createGain();
+        purrLfoGain.gain.value = 0.08;
+
+        purrGain = audioCtx.createGain();
+        purrGain.gain.value = 0.02;
+
+        purrLfo.connect(purrLfoGain);
+        purrLfoGain.connect(purrGain.gain);
+
+        purrOsc.connect(purrGain);
+        purrGain.connect(masterGain);
+
+        purrOsc.start();
+        purrLfo.start();
+      }
+
+      function updateAudioMixForAct(eraIdx) {
+        if (!audioCtx || !isSoundEnabled) return;
+        const now = audioCtx.currentTime;
+        // Acts 3 and 5 bring forward the warm purr; Acts 1, 2, 4 emphasize breeze/waves
+        if (eraIdx === 3 || eraIdx === 5) {
+          purrGain.gain.setTargetAtTime(0.24, now, 0.8);
+          windGain.gain.setTargetAtTime(0.08, now, 0.8);
+        } else {
+          purrGain.gain.setTargetAtTime(0.03, now, 0.8);
+          windGain.gain.setTargetAtTime(0.26, now, 0.8);
+        }
+      }
+
+      function triggerGentleMrrpChirp() {
+        if (!audioCtx) initWebAudio();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(590, now + 0.16);
+        osc.frequency.exponentialRampToValueAtTime(440, now + 0.34);
+
+        env.gain.setValueAtTime(0.001, now);
+        env.gain.linearRampToValueAtTime(0.09, now + 0.06);
+        env.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+
+        osc.connect(env);
+        env.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.4);
+      }
+
+      soundToggleBtn.addEventListener('click', () => {
+        if (!audioCtx) initWebAudio();
+        isSoundEnabled = !isSoundEnabled;
+        const now = audioCtx.currentTime;
+
+        if (isSoundEnabled) {
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          masterGain.gain.setTargetAtTime(0.55, now, 0.4);
+          updateAudioMixForAct(activeEraIndex);
+          soundIconOff.classList.add('hidden');
+          soundIconOn.classList.remove('hidden');
+          soundLabel.textContent = 'Ambient On';
+        } else {
+          masterGain.gain.setTargetAtTime(0.0001, now, 0.3);
+          soundIconOn.classList.add('hidden');
+          soundIconOff.classList.remove('hidden');
+          soundLabel.textContent = 'Sound Off';
+        }
+      });
+
+      // =========================================================================
+      // Main Animation & Scroll Choreography Loop
+      // =========================================================================
+      window.addEventListener('scroll', () => {
+        targetScroll = window.scrollY;
+      }, { passive: true });
+
+      function setActiveChapterUI(idx, labelText, dotColor) {
+        if (activeEraIndex !== idx) {
+          activeEraIndex = idx;
+          eraLabel.textContent = labelText;
+          eraDot.style.backgroundColor = dotColor;
+          navDots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === idx);
+          });
+          updateAudioMixForAct(idx);
+        }
+      }
+
+      function renderFrame() {
+        // Smooth damping for cinematic camera zoom & pan
+        currentScroll += (targetScroll - currentScroll) * 0.11;
+        const rawDelta = targetScroll - lastScroll;
+        scrollVelocity += (rawDelta - scrollVelocity) * 0.15;
+        lastScroll = targetScroll;
+
+        const vh = window.innerHeight;
+        const heroTrackTop = heroTrack.offsetTop;
+        const heroTrackScrollable = Math.max(heroTrack.offsetHeight - vh, 1);
+        const heroProgress = clamp((currentScroll - heroTrackTop) / heroTrackScrollable, 0, 1);
+
+        // -----------------------------------------------------------------------
+        // 1. HERO -> CAT'S RIGHT EYE ZOOM -> ACT I PAN & REVEAL
+        // -----------------------------------------------------------------------
+        // Phase A (0.0 -> 0.52): Zoom deeply into the cat's right eye (transform-origin: 42.8% 48.5%)
+        const zoomPhase = smoothstep(0.0, 0.56, heroProgress);
+        // Exponential-feeling scale curve from 1x up to 16x right into the pupil
+        const scale = 1 + Math.pow(zoomPhase, 1.85) * 15.5;
+        // Subtle lateral pan toward the campfire on the left as we enter the eye
+        const panX = zoomPhase * 4.5;
+        const panY = zoomPhase * 1.5;
+
+        heroCatImage.style.transform = `scale(${scale.toFixed(4)}) translate(${panX.toFixed(2)}%, ${panY.toFixed(2)}%)`;
+
+        // Fade out Hero Left-Middle Title smoothly during the initial zoom (0.0 -> 0.24)
+        const titleFade = 1 - smoothstep(0.02, 0.24, heroProgress);
+        heroTitleBlock.style.opacity = titleFade.toFixed(3);
+        heroTitleBlock.style.transform = `translateY(${(-zoomPhase * 28).toFixed(1)}px)`;
+        heroVignette.style.opacity = (1 - smoothstep(0.05, 0.35, heroProgress)).toFixed(3);
+
+        // Dark Pupil Bridge Veil peaks around 0.42 - 0.56 so the cut into Act 1 feels like passing through the pupil
+        const pupilIn = smoothstep(0.32, 0.48, heroProgress);
+        const pupilOut = 1 - smoothstep(0.52, 0.68, heroProgress);
+        pupilVeil.style.opacity = (pupilIn * pupilOut).toFixed(3);
+
+        // Cross-dissolve Hero Cat out & Act 1 Wide Scene in between 0.44 and 0.62
+        const heroOpacity = 1 - smoothstep(0.45, 0.60, heroProgress);
+        heroCatImage.style.opacity = heroOpacity.toFixed(3);
+        heroCatImage.style.visibility = heroOpacity <= 0.01 ? 'hidden' : 'visible';
+
+        const act1Reveal = smoothstep(0.46, 0.64, heroProgress);
+        act1Image.style.opacity = act1Reveal.toFixed(3);
+        act1CampfireGlow.style.opacity = act1Reveal.toFixed(3);
+        act1GrassParallax.style.opacity = act1Reveal.toFixed(3);
+
+        // Gentle pan across Act 1 desert landscape from right (wildcat on rock) toward left (campfire)
+        const act1PanProgress = smoothstep(0.55, 1.0, heroProgress);
+        const act1Scale = 1.08 - act1PanProgress * 0.06;
+        const act1TranslateX = (0.5 - act1PanProgress) * 3.2;
+        act1Image.style.transform = `scale(${act1Scale.toFixed(4)}) translateX(${act1TranslateX.toFixed(2)}%)`;
+
+        // Foreground grass stalks drift faster for parallax depth
+        act1GrassParallax.style.transform = `translateX(${((0.5 - act1PanProgress) * 48).toFixed(1)}px)`;
+
+        // Reveal Act I Narrative Cards once inside the landscape (0.64 -> 0.78)
+        const act1CardAlpha = smoothstep(0.64, 0.78, heroProgress);
+        act1Overlay.style.opacity = act1CardAlpha.toFixed(3);
+        act1Overlay.style.transform = `translateY(${((1 - act1CardAlpha) * 24).toFixed(1)}px)`;
+
+        // -----------------------------------------------------------------------
+        // 2. ACT II: GRANARY MICE & CYPRUS BOAT PAN
+        // -----------------------------------------------------------------------
+        const act2Rect = act2Section.getBoundingClientRect();
+        if (act2Rect.top < vh && act2Rect.bottom > 0) {
+          const act2Prog = clamp((vh - act2Rect.top) / (vh + act2Rect.height), 0, 1);
+          // Pan boat left-to-right across Mediterranean waves
+          const boatX = 120 + act2Prog * 360;
+          const boatBob = Math.sin(act2Prog * Math.PI * 5) * 4;
+          if (cyprusBoatGroup) {
+            cyprusBoatGroup.setAttribute('transform', `translate(${boatX.toFixed(1)}, ${(102 + boatBob).toFixed(1)})`);
+          }
+          // Subtle mouse scurry
+          if (granaryMouse1 && granaryMouse2) {
+            const m1 = Math.sin(act2Prog * 14) * 12;
+            const m2 = Math.cos(act2Prog * 12) * 10;
+            granaryMouse1.setAttribute('transform', `translate(${(275 + m1).toFixed(1)}, 318)`);
+            granaryMouse2.setAttribute('transform', `translate(${(345 - m2).toFixed(1)}, 342)`);
+          }
+        }
+
+        // -----------------------------------------------------------------------
+        // 3. ACT IV: VELOCITY-DRIVEN SWAYING SHIP LANTERN
+        // -----------------------------------------------------------------------
+        if (shipLanternGroup) {
+          const swayAngle = clamp(-scrollVelocity * 0.45, -16, 16) + Math.sin(performance.now() * 0.002) * 2.5;
+          shipLanternGroup.style.transform = `rotate(${swayAngle.toFixed(2)}deg)`;
+        }
+
+        // -----------------------------------------------------------------------
+        // 4. UPDATE ERA BADGE & NAVIGATION DOTS
+        // -----------------------------------------------------------------------
+        const midScreen = vh * 0.45;
+        if (act5Section.getBoundingClientRect().top <= midScreen) {
+          setActiveChapterUI(5, 'Act V · The Parlor & Open Door', '#C86D44');
+        } else if (act4Section.getBoundingClientRect().top <= midScreen) {
+          setActiveChapterUI(4, 'Act IV · The Ship’s Ratters', '#E59A54');
+        } else if (act3Section.getBoundingClientRect().top <= midScreen) {
+          setActiveChapterUI(3, 'Act III · Temple & Hearth', '#D4AF37');
+        } else if (act2Section.getBoundingClientRect().top <= midScreen) {
+          setActiveChapterUI(2, 'Act II · Grain & Crossing', '#F2C97D');
+        } else if (heroProgress >= 0.56) {
+          setActiveChapterUI(1, 'Act I · The Threshold Watchers', '#E59A54');
+        } else {
+          setActiveChapterUI(0, 'Prologue · The Gaze', '#F2C97D');
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      // =========================================================================
+      // Interactive Controls: Navigation Dots, Petting Cat, Back to Top
+      // =========================================================================
+      navDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const targetId = dot.getAttribute('data-target');
+          const el = document.getElementById(targetId);
+          if (el) {
+            const topPos = el.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({ top: topPos, behavior: 'smooth' });
+          }
+        });
+      });
+
+      const modernCatScene = document.getElementById('modernCatScene');
+      const petCatBtn = document.getElementById('petCatBtn');
+      const mrrpBubble = document.getElementById('mrrpBubble');
+      const curledSofaCat = document.getElementById('curledSofaCat');
+
+      function petTheCat() {
+        triggerGentleMrrpChirp();
+        mrrpBubble.classList.remove('mrrp-active');
+        void mrrpBubble.offsetWidth; // trigger reflow
+        mrrpBubble.classList.add('mrrp-active');
+
+        curledSofaCat.style.transition = 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        curledSofaCat.setAttribute('transform', 'translate(465, 206) scale(1.03)');
+        setTimeout(() => {
+          curledSofaCat.setAttribute('transform', 'translate(465, 212) scale(1)');
+        }, 380);
+      }
+
+      modernCatScene.addEventListener('click', petTheCat);
+      modernCatScene.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          petTheCat();
+        }
+      });
+      petCatBtn.addEventListener('click', petTheCat);
+
+      document.getElementById('backToTopBtn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Start render loop on load
+      window.onload = function () {
+        requestAnimationFrame(renderFrame);
+      };
+    })();
+  </script>
+</body>
+</html>
