@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oy, A.I. Reading Response</title>
+  <!-- Google Fonts matching reference typography: Oswald for display headings, Source Sans Pro for readable editorial body copy -->
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Design Tokens from Reference Template */
+    :root {
+      --bg: #FAF7F2;
+      --text: #2B211B;
+      --accent: #E8A8B8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Source Sans Pro', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Twinkling Pink Sparkles */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: var(--accent);
+      opacity: 0.2;
+      font-size: 18px;
+      user-select: none;
+      animation: twinkle 6s ease-in-out infinite;
+    }
+
+    .sparkle:nth-child(2n) { animation-duration: 8s; }
+    .sparkle:nth-child(3n) { animation-duration: 5s; }
+    .sparkle:nth-child(4n) { animation-delay: -3s; }
+    .sparkle:nth-child(5n) { animation-delay: -5s; }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.7) rotate(0deg);
+      }
+      50% {
+        opacity: 0.35;
+        transform: scale(1.15) rotate(12deg);
+      }
+    }
+
+    /* Main Content Layout */
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 88px 24px 96px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Display Heading */
+    h1 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(52px, 8vw, 104px);
+      line-height: 1.08;
+      text-align: center;
+      margin: 0 0 52px 0;
+      letter-spacing: -0.01em;
+    }
+
+    .accent-title {
+      color: var(--accent);
+    }
+
+    /* Editorial Reading Container */
+    .editorial-container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1.5px solid rgba(232, 168, 184, 0.45);
+      border-radius: 24px;
+      padding: 44px 48px;
+      box-shadow: 0 12px 34px rgba(43, 33, 27, 0.04);
+      backdrop-filter: blur(4px);
+    }
+
+    .response-text {
+      font-size: 19px;
+      line-height: 1.85;
+      margin: 0;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* Bottom-Right Article Citation Link */
+    .source-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(43, 33, 27, 0.09);
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border-bottom: 2px solid var(--accent);
+      transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      text-align: right;
+    }
+
+    .source-link:hover,
+    .source-link:focus-visible {
+      background-color: rgba(232, 168, 184, 0.22);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(43, 33, 27, 0.07);
+      outline: none;
+    }
+
+    .source-link .arrow {
+      color: var(--accent);
+      font-weight: 700;
+      transition: transform 0.25s ease;
+    }
+
+    .source-link:hover .arrow {
+      transform: translate(2px, -2px);
+    }
+
+    /* Responsive Adjustments for Tablet and Mobile */
+    @media (max-width: 768px) {
+      .wrapper {
+        padding: 56px 18px 64px;
+      }
+
+      h1 {
+        margin-bottom: 36px;
+      }
+
+      .editorial-container {
+        padding: 28px 24px;
+        border-radius: 20px;
+      }
+
+      .response-text {
+        font-size: 17.5px;
+        line-height: 1.78;
+      }
+
+      .source-footer {
+        margin-top: 24px;
+      }
+
+      .source-link {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Floating Sparkles matching reference background -->
+  <div class="sparkles" aria-hidden="true">
+    <span class="sparkle" style="left:7%;top:12%">✦</span>
+    <span class="sparkle" style="left:18%;top:67%">✧</span>
+    <span class="sparkle" style="left:31%;top:26%">✦</span>
+    <span class="sparkle" style="left:44%;top:82%">✧</span>
+    <span class="sparkle" style="left:58%;top:16%">✦</span>
+    <span class="sparkle" style="left:69%;top:55%">✧</span>
+    <span class="sparkle" style="left:83%;top:32%">✦</span>
+    <span class="sparkle" style="left:92%;top:75%">✧</span>
+    <span class="sparkle" style="left:12%;top:90%">✦</span>
+    <span class="sparkle" style="left:76%;top:91%">✦</span>
+  </div>
+
+  <main class="wrapper">
+    <!-- Main Title with Pink A.I. Accent and No Subheading -->
+    <h1>Oy, <span class="accent-title">A.I.</span> Reading Response</h1>
+
+    <!-- Centered Editorial Reading Response Card -->
+    <article class="editorial-container" aria-label="Reading Response">
+      <p class="response-text">In the article, "OY, A.I.," Jaron Lanier discusses the trend of social worship of technologies that allow people to tap into the feeling of transcendence, in which, in current times, it's Artificial Intelligence. Lanier discusses how "AI is a mystification," in which it is simply a new hyped technology that, although it is created by humans, is worshipped by humans to be something that transcends human thought. Due to this "cult-like" behavior, the knowledge to understand how to use AI becomes a social standard, which leads to the "pity" of individuals who aren't caught up to date. Personally, I have also experienced similar to this as someone who rarely used AI. There were multiple instances where I was "pitied" for not utilizing AI to its fullest in aspects of my life. In addition, Lanier discusses the feeling of human replacement by AI, where some jobs have been or can potentially be taken over by AI. As a remedy, Lanier suggests that AI should revive the "human-aspect" by crediting what makes up the AI, human work. Taking inspiration from the Talmud, he suggests that AI programs should credit the human work that it derives from, such as names of artworks. I think this is a very valid direction that AI programs should consider, thus removing the "transcendence" aspect of AI when it was made by humans themselves. In addition, this would also reduce the moral aspect of theft of human works when they are credited. In conclusion, I also agree wth Lanier in the idea of human collaboration, which creates things that are the mashups of multiple perspectives.</p>
+
+      <!-- Bottom-Right Link to the Referenced Article -->
+      <footer class="source-footer">
+        <a 
+          class="source-link" 
+          href="https://www.tabletmag.com/sections/news/articles/oy-ai-jaron-lanier" 
+          target="_blank" 
+          rel="noopener noreferrer"
+        >
+          <span>Source Article: "Oy, A.I." by Jaron Lanier — Tablet Magazine</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
