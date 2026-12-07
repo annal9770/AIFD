@@ -455,8 +455,8 @@
       <!-- ACT II: THE GRAIN & THE CROSSING — POUNCING CAT & MOUSE (0.44-0.60) -->
       <!-- =================================================================== -->
       <section id="act2-layer" class="scene-layer" style="opacity: 0; visibility: hidden; z-index: 25;" aria-label="Act II: The Grain and The Crossing">
-        <!-- Full-Viewport Warm Cell-Shaded Granary/Storehouse Interior & Running Mouse SVG -->
-        <svg class="w-full h-full block" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <!-- Fallback SVG Granary Interior (automatically hidden when act2bg.jfif loads) -->
+        <svg id="act2-bg-fallback-svg" class="w-full h-full block" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
           <defs>
             <linearGradient id="egyptWallGrad" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#D7AF82" />
@@ -478,99 +478,39 @@
           <rect y="635" width="1440" height="265" fill="url(#egyptFloorGrad)" />
           <line x1="0" y1="635" x2="1440" y2="635" stroke="#2A211C" stroke-width="3.5" />
 
-          <!-- Sunlit Open Doorway in Center-Back -->
-          <g transform="translate(755, 115)">
-            <rect x="0" y="0" width="380" height="520" fill="#B88858" stroke="#2A211C" stroke-width="3.5" />
-            <rect x="46" y="46" width="288" height="474" fill="url(#egyptDoorGlow)" stroke="#2A211C" stroke-width="3.5" />
-            <polygon points="46,520 334,520 265,785 -140,785" fill="#FFE7B8" opacity="0.42" />
+          <!-- Sunlit Window Beam -->
+          <g transform="translate(80, 0)">
+            <rect x="0" y="0" width="220" height="120" fill="#FFF2D6" stroke="#2A211C" stroke-width="3.5" />
+            <polygon points="0,120 220,120 960,900 180,900" fill="#FFE7B8" opacity="0.38" />
           </g>
 
-          <!-- Back-Left Terracotta Grain Amphora Jars -->
-          <g transform="translate(15, 295)">
-            <path d="M35,55 L95,55 L92,82 C125,112 128,235 104,315 L26,315 C2,235 5,112 38,82 Z" fill="#A95C3A" stroke="#2A211C" stroke-width="3.5" />
-            <rect x="28" y="44" width="74" height="14" rx="6" fill="#BA6944" stroke="#2A211C" stroke-width="3" />
-            <path d="M34,85 C8,95 8,145 30,155" fill="none" stroke="#2A211C" stroke-width="4" stroke-linecap="round" />
-            <path d="M96,85 C122,95 122,145 100,155" fill="none" stroke="#2A211C" stroke-width="4" stroke-linecap="round" />
-          </g>
-
-          <g transform="translate(465, 340)">
-            <path d="M30,45 L88,45 L85,68 C115,96 118,205 96,275 L22,275 C0,205 3,96 33,68 Z" fill="#B86943" stroke="#2A211C" stroke-width="3.5" />
-            <rect x="24" y="36" width="70" height="12" rx="5" fill="#C9774E" stroke="#2A211C" stroke-width="3" />
-            <path d="M22,115 L36,105 L50,115 L64,105 L78,115 L94,105" fill="none" stroke="#2A211C" stroke-width="2.5" stroke-linejoin="round" />
-          </g>
-
-          <!-- Prominent Lotus-Decorated Pillar on Left -->
-          <g transform="translate(115, 0)">
-            <rect x="24" y="0" width="322" height="585" fill="#EBD7B7" stroke="#2A211C" stroke-width="4" />
-            <rect x="245" y="0" width="99" height="585" fill="#D5BC96" />
-            <rect x="24" y="210" width="322" height="24" fill="#D49B4B" stroke="#2A211C" stroke-width="3" />
-            <rect x="24" y="234" width="322" height="16" fill="#C86D44" stroke="#2A211C" stroke-width="3" />
-            <path d="M40,585 C35,440 75,320 120,275 C140,340 135,460 125,585 Z" fill="#D49B4B" stroke="#2A211C" stroke-width="3" />
-            <path d="M125,585 C130,410 165,295 190,260 C215,295 245,410 250,585 Z" fill="#E5B769" stroke="#2A211C" stroke-width="3" />
-            <path d="M152,585 C158,450 175,355 190,320 C205,355 222,450 228,585 Z" fill="#C86D44" stroke="#2A211C" stroke-width="2.5" />
-            <path d="M250,585 C242,460 242,340 265,275 C305,320 335,440 330,585 Z" fill="#C98A3E" stroke="#2A211C" stroke-width="3" />
-            <rect x="0" y="582" width="370" height="78" rx="22" fill="#B85D36" stroke="#2A211C" stroke-width="4" />
-          </g>
-
-          <!-- Background Right Column -->
-          <g transform="translate(1245, 210)">
-            <rect x="0" y="0" width="195" height="425" fill="#DFC7A2" stroke="#2A211C" stroke-width="3.5" />
-            <rect x="0" y="35" width="195" height="22" fill="#D49B4B" stroke="#2A211C" stroke-width="3" />
-          </g>
-
-          <!-- Woven Reed Floor Mat -->
-          <g transform="translate(505, 665)">
-            <polygon points="180,0 740,0 645,235 0,235" fill="#D6A468" stroke="#2A211C" stroke-width="3.5" />
-            <g stroke="#8C5D32" stroke-width="2.4" opacity="0.75">
-              <line x1="155" y1="28" x2="725" y2="28" />
-              <line x1="130" y1="58" x2="712" y2="58" />
-              <line x1="105" y1="88" x2="698" y2="88" />
-              <line x1="80" y1="118" x2="684" y2="118" />
-              <line x1="55" y1="148" x2="670" y2="148" />
-              <line x1="30" y1="178" x2="656" y2="178" />
-            </g>
-          </g>
-
-          <!-- Wooden Stool & Foreground Table on Right -->
-          <g transform="translate(1205, 470)">
-            <rect x="28" y="34" width="20" height="230" fill="#7D4C2D" stroke="#2A211C" stroke-width="3.5" />
-            <rect x="185" y="34" width="20" height="230" fill="#663C22" stroke="#2A211C" stroke-width="3.5" />
-            <line x1="48" y1="115" x2="185" y2="185" stroke="#7D4C2D" stroke-width="10" />
-            <line x1="185" y1="115" x2="48" y2="185" stroke="#7D4C2D" stroke-width="10" />
-            <rect x="8" y="8" width="225" height="32" rx="8" fill="#9E623B" stroke="#2A211C" stroke-width="3.5" />
-          </g>
-          <g transform="translate(1150, 650)">
-            <rect x="35" y="38" width="26" height="220" fill="#633A20" stroke="#2A211C" stroke-width="3.5" />
-            <rect x="0" y="0" width="290" height="44" rx="10" fill="#824F2E" stroke="#2A211C" stroke-width="3.5" />
+          <!-- Grain Sacks & Clay Amphorae -->
+          <g transform="translate(320, 460)">
+            <rect x="0" y="60" width="140" height="150" rx="22" fill="#C9A87C" stroke="#2A211C" stroke-width="3.5" />
+            <rect x="130" y="45" width="145" height="165" rx="22" fill="#D6B589" stroke="#2A211C" stroke-width="3.5" />
+            <path d="M270,210 Q380,90 520,210 Z" fill="#F2C97D" stroke="#2A211C" stroke-width="3.5" />
           </g>
 
           <!-- Dynamic Floor Shadow Beneath the Pouncing Cat (Scales as Cat Lands) -->
           <ellipse id="act3-cat-shadow" cx="735" cy="705" rx="175" ry="26" fill="#784E2A" opacity="0.25" />
 
           <!-- Cute Cell-Shaded Brown Mouse Fleeing Toward Bottom-Left -->
-          <g id="act3-mouse" transform="translate(160, 680)">
+          <g id="act3-mouse" transform="translate(360, 660)">
             <ellipse cx="95" cy="112" rx="74" ry="12" fill="#8C623B" opacity="0.45" />
             <path d="M172,62 C215,58 242,35 248,12" fill="none" stroke="#2A211C" stroke-width="4" stroke-linecap="round" />
-            <path d="M172,62 C215,58 242,35 248,12" fill="none" stroke="#D99B8C" stroke-width="2" stroke-linecap="round" />
-            <path d="M155,78 L195,92 C202,94 198,102 190,100 L146,90 Z" fill="#C7A68B" stroke="#2A211C" stroke-width="3" stroke-linejoin="round" />
             <path d="M12,78 C8,52 38,34 86,32 C136,30 175,46 175,72 C175,92 142,96 92,96 C46,96 16,92 12,78 Z" fill="#D6B89E" stroke="#2A211C" stroke-width="3.5" />
-            <path d="M24,82 C55,90 120,90 155,80" fill="none" stroke="#EFE0D1" stroke-width="5" stroke-linecap="round" />
-            <path d="M44,88 L18,108 C12,112 20,118 26,114 L56,94 Z" fill="#C7A68B" stroke="#2A211C" stroke-width="3" stroke-linejoin="round" />
-            <path d="M68,90 L48,112 C44,116 52,120 58,116 L80,94 Z" fill="#D6B89E" stroke="#2A211C" stroke-width="3" stroke-linejoin="round" />
-            <ellipse cx="44" cy="30" rx="16" ry="22" transform="rotate(-15 44 30)" fill="#C7A68B" stroke="#2A211C" stroke-width="3.2" />
             <ellipse cx="76" cy="34" rx="20" ry="25" transform="rotate(12 76 34)" fill="#D6B89E" stroke="#2A211C" stroke-width="3.5" />
-            <ellipse cx="77" cy="35" rx="12" ry="16" transform="rotate(12 77 35)" fill="#F2B3A6" />
             <circle cx="34" cy="60" r="5" fill="#1E1815" />
-            <circle cx="32.5" cy="58.5" r="1.6" fill="#FAF3E6" />
-            <circle cx="11" cy="76" r="4.5" fill="#E38B82" stroke="#2A211C" stroke-width="2" />
           </g>
         </svg>
 
-        <!-- Optional Local Background File (`act3_bg.jfif` loads seamlessly if present) -->
+        <!-- Local Background File (`act2bg.jfif` loads seamlessly as Act II background) -->
         <img
-          src="act3_bg.jfif"
-          alt="Warm mudbrick interior with grain amphorae, sunlit doorway, and fleeing mouse"
+          id="act2-bg-img"
+          src="act2bg.jfif"
+          alt="Sunlit mudbrick granary filled with golden wheat sacks, clay amphorae, and scurrying mice"
           class="absolute inset-0 w-full h-full object-cover object-center"
+          onload="const fb = document.getElementById('act2-bg-fallback-svg'); if (fb) fb.style.display='none';"
           onerror="this.style.display='none';"
         />
 
@@ -606,8 +546,8 @@
           <img
             id="act3-cat-img"
             src="cat_leap.png"
-            alt="Leaping orange tabby cat swooping toward the mouse"
-            class="absolute right-[4%] top-[4%] w-[64vw] max-w-[820px] min-w-[320px] h-auto object-contain select-none drop-shadow-[0_14px_22px_rgba(42,33,28,0.28)]"
+            alt="Leaping orange tabby cat swooping toward the mice in the granary"
+            class="absolute right-[10%] top-[14%] w-[56vw] max-w-[740px] min-w-[300px] h-auto object-contain select-none drop-shadow-[0_14px_22px_rgba(42,33,28,0.32)]"
             onload="const fb = document.getElementById('act3-cat-fallback-svg'); if (fb) fb.style.display='none';"
             onerror="this.style.display='none';"
           />
