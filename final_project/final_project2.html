@@ -188,15 +188,15 @@
       <span class="nav-dot-label opacity-0 translate-x-2 transition-all duration-200 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#1E2436]/90 text-[#FAF3E6] border border-[#F2C97D]/30 pointer-events-none hidden sm:inline-block">Act I · Threshold</span>
       <span class="nav-dot w-2.5 h-2.5 rounded-full border-2 border-[#FAF3E6]/75 bg-transparent shadow"></span>
     </button>
-    <button type="button" data-target="0.50" class="nav-dot-btn group flex items-center gap-2.5 p-1 cursor-pointer" aria-label="Jump to Act II: The Grain & The Crossing">
-      <span class="nav-dot-label opacity-0 translate-x-2 transition-all duration-200 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#1E2436]/90 text-[#FAF3E6] border border-[#F2C97D]/30 pointer-events-none hidden sm:inline-block">Act II · Grain &amp; Sea</span>
+    <button type="button" data-target="0.51" class="nav-dot-btn group flex items-center gap-2.5 p-1 cursor-pointer" aria-label="Jump to Act II: The Grain & The Crossing">
+      <span class="nav-dot-label opacity-0 translate-x-2 transition-all duration-200 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#1E2436]/90 text-[#FAF3E6] border border-[#F2C97D]/30 pointer-events-none hidden sm:inline-block">Act II · Grain &amp; Crossing</span>
       <span class="nav-dot w-2.5 h-2.5 rounded-full border-2 border-[#FAF3E6]/75 bg-transparent shadow"></span>
     </button>
-    <button type="button" data-target="0.66" class="nav-dot-btn group flex items-center gap-2.5 p-1 cursor-pointer" aria-label="Jump to Act III: The Temple & The Hearth">
+    <button type="button" data-target="0.67" class="nav-dot-btn group flex items-center gap-2.5 p-1 cursor-pointer" aria-label="Jump to Act III: The Temple & The Hearth">
       <span class="nav-dot-label opacity-0 translate-x-2 transition-all duration-200 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#1E2436]/90 text-[#FAF3E6] border border-[#F2C97D]/30 pointer-events-none hidden sm:inline-block">Act III · Temple &amp; Hearth</span>
       <span class="nav-dot w-2.5 h-2.5 rounded-full border-2 border-[#FAF3E6]/75 bg-transparent shadow"></span>
     </button>
-    <button type="button" data-target="0.80" class="nav-dot-btn group flex items-center gap-2.5 p-1 cursor-pointer" aria-label="Jump to Act IV: The Ship's Ratters">
+    <button type="button" data-target="0.81" class="nav-dot-btn group flex items-center gap-2.5 p-1 cursor-pointer" aria-label="Jump to Act IV: The Ship's Ratters">
       <span class="nav-dot-label opacity-0 translate-x-2 transition-all duration-200 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#1E2436]/90 text-[#FAF3E6] border border-[#F2C97D]/30 pointer-events-none hidden sm:inline-block">Act IV · Ship's Ratters</span>
       <span class="nav-dot w-2.5 h-2.5 rounded-full border-2 border-[#FAF3E6]/75 bg-transparent shadow"></span>
     </button>
@@ -220,87 +220,79 @@
       <!-- =================================================================== -->
       <!-- ACT V: THE PARLOR & THE OPEN DOOR (0.86 - 1.00)                     -->
       <!-- =================================================================== -->
-      <section id="act5-layer" class="scene-layer opacity-0" aria-label="Act V: The Parlor and The Open Door">
-        <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-          <!-- Clean Off-White Warm Domestic Room -->
-          <rect width="1440" height="900" fill="#FAF3E6" />
-          <rect y="640" width="1440" height="260" fill="#EBDAC3" />
-          <line x1="0" y1="640" x2="1440" y2="640" stroke="#2A211C" stroke-width="3" />
-
-          <!-- Sunlit Window on Upper Left -->
-          <g transform="translate(150, 110)">
-            <rect x="0" y="0" width="280" height="330" rx="14" fill="#FFF3D1" stroke="#2A211C" stroke-width="4" />
-            <line x1="140" y1="0" x2="140" y2="330" stroke="#2A211C" stroke-width="4" />
-            <line x1="0" y1="165" x2="280" y2="165" stroke="#2A211C" stroke-width="4" />
-          </g>
-
-          <!-- Diagonal Golden Sunbeam Cast Across the Sofa -->
-          <polygon points="150,440 430,440 1120,760 520,760" fill="#F2C97D" opacity="0.42" />
-
-          <!-- Cozy Modern Terracotta Sofa -->
-          <g transform="translate(460, 440)">
-            <rect x="30" y="240" width="20" height="55" rx="6" fill="#593A28" stroke="#2A211C" stroke-width="3" />
-            <rect x="650" y="240" width="20" height="55" rx="6" fill="#593A28" stroke="#2A211C" stroke-width="3" />
-            <rect x="20" y="20" width="660" height="170" rx="28" fill="#C86D44" stroke="#2A211C" stroke-width="4" />
-            <rect x="40" y="135" width="620" height="75" rx="20" fill="#D97E54" stroke="#2A211C" stroke-width="3.5" />
-            <rect x="0" y="95" width="65" height="150" rx="22" fill="#B55C36" stroke="#2A211C" stroke-width="4" />
-            <rect x="635" y="95" width="65" height="150" rx="22" fill="#B55C36" stroke="#2A211C" stroke-width="4" />
-          </g>
-
-          <!-- Interactive Curled Orange Tabby Sleeping in the Sunbeam -->
-          <g id="act5-cat-trigger" class="cursor-pointer" transform="translate(760, 505)">
-            <g id="act5-cat-body" style="transform-origin: 95px 55px; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);">
-              <ellipse cx="95" cy="76" rx="82" ry="14" fill="#A65230" opacity="0.45" />
-              <path d="M22,55 C18,12 95,-4 152,18 C184,30 182,72 135,76 C85,80 26,76 22,55 Z" fill="#E89347" stroke="#2A211C" stroke-width="3.5" />
-              <path d="M72,12 Q82,28 74,40 M102,10 Q112,26 104,38 M132,16 Q138,32 130,42" fill="none" stroke="#B85B28" stroke-width="5" stroke-linecap="round" />
-              <path d="M136,68 C168,68 175,44 148,42" fill="none" stroke="#E89347" stroke-width="14" stroke-linecap="round" />
-              <path d="M136,68 C168,68 175,44 148,42" fill="none" stroke="#2A211C" stroke-width="3.5" stroke-linecap="round" />
-              <circle cx="52" cy="48" r="28" fill="#E89347" stroke="#2A211C" stroke-width="3.5" />
-              <polygon points="30,30 28,6 46,22" fill="#E89347" stroke="#2A211C" stroke-width="3" />
-              <polygon points="66,26 76,4 54,20" fill="#E89347" stroke="#2A211C" stroke-width="3" />
-              <path d="M36,48 Q43,54 50,48" fill="none" stroke="#2A211C" stroke-width="2.6" stroke-linecap="round" />
-              <path d="M58,48 Q65,54 72,48" fill="none" stroke="#2A211C" stroke-width="2.6" stroke-linecap="round" />
-              <polygon points="51,55 57,55 54,59" fill="#D9756C" />
-            </g>
-
-            <!-- Playful 'mrrp~' Speech Bubble on Tap/Click -->
-            <g id="mrrp-bubble" opacity="0" transform="translate(30, -35)">
-              <rect x="0" y="0" width="96" height="38" rx="19" fill="#FAF3E6" stroke="#2A211C" stroke-width="3" />
-              <polygon points="24,37 34,48 42,37" fill="#FAF3E6" stroke="#2A211C" stroke-width="2.5" />
-              <text x="48" y="24" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="16" fill="#C86D44">mrrp~</text>
-            </g>
-          </g>
-        </svg>
-
-        <!-- Act V Final Story Card -->
-        <div class="absolute inset-0 flex items-start sm:items-end justify-start p-6 sm:p-12 md:p-16 pointer-events-none">
-          <div class="mt-14 sm:mt-0 max-w-lg story-card-light p-6 sm:p-8 pointer-events-auto">
-            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C86D44] mb-2">
-              <span>Act V</span>
-              <span>•</span>
-              <span>The Parlor &amp; The Open Door</span>
+      <section id="act5-layer" class="scene-layer" style="opacity: 0; visibility: hidden; z-index: 35;" aria-label="Act V: The Parlor and The Open Door">
+        <div class="w-full h-full flex flex-col items-center justify-center px-4 sm:px-8 md:px-16" style="background: linear-gradient(180deg, #FAF3E6 0%, #F3E5CE 100%); color: #2A211C;">
+          <div class="max-w-5xl w-full">
+            <div class="text-center max-w-2xl mx-auto mb-6">
+              <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-[#C86D44] text-[#FAF3E6] border-2 border-[#2A211C] mb-2">
+                Act V · Today
+              </span>
+              <h2 class="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#2A211C]">
+                The Parlor &amp; The Open Door
+              </h2>
             </div>
-            <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A211C] mb-3">
-              The Threshold Still Open
-            </h2>
-            <p class="text-sm sm:text-base text-[#3D312A] leading-relaxed mb-5">
-              From Victorian parlors to modern living rooms, their genome barely changed. They never truly surrendered the wild—they just decided your sofa was worth staying for.
-            </p>
-            <div class="flex flex-wrap items-center gap-3">
-              <button
-                id="pet-cat-btn"
-                type="button"
-                class="px-4 py-2 rounded-full bg-[#E59A54] hover:bg-[#D9883F] text-[#2A211C] font-bold text-xs sm:text-sm border-2 border-[#2A211C] shadow-[3px_3px_0px_#2A211C] active:translate-y-0.5 transition cursor-pointer"
-              >
-                Pet the sleeping cat
-              </button>
-              <button
-                id="back-to-top-btn"
-                type="button"
-                class="px-4 py-2 rounded-full bg-[#FAF3E6] hover:bg-[#F2E5CF] text-[#2A211C] font-semibold text-xs sm:text-sm border-2 border-[#2A211C] transition cursor-pointer"
-              >
-                Back to top ↑
-              </button>
+
+            <!-- Interactive Sunbeam Sofa Illustration -->
+            <div class="relative rounded-3xl overflow-hidden border-[3px] border-[#2A211C] shadow-[8px_8px_0px_#2A211C] bg-[#FDF9F2]">
+              <div id="mrrp-bubble" class="pointer-events-none opacity-0 absolute top-8 right-1/4 sm:right-1/3 z-20 px-4 py-1.5 rounded-2xl bg-[#FAF3E6] border-2 border-[#2A211C] shadow-[4px_4px_0px_#2A211C] font-serif-editorial italic font-bold text-lg text-[#C86D44]">
+                mrrp~ ♥
+              </div>
+
+              <svg id="act5-cat-trigger" viewBox="0 0 900 380" class="w-full max-h-[42vh] h-auto block cursor-pointer" role="button" tabindex="0" aria-label="Interactive illustration of a cozy orange tabby curled in a sunbeam on a modern sofa. Click or tap to hear a gentle purr.">
+                <rect width="900" height="380" fill="#FAF4E8" />
+                <rect x="540" y="24" width="230" height="200" rx="14" fill="#DCE9F2" stroke="#2A211C" stroke-width="3.5" />
+                <line x1="655" y1="24" x2="655" y2="224" stroke="#2A211C" stroke-width="3.5" />
+                <line x1="540" y1="124" x2="770" y2="124" stroke="#2A211C" stroke-width="3.5" />
+
+                <!-- Potted Houseplant -->
+                <rect x="115" y="205" width="54" height="54" rx="8" fill="#C86D44" stroke="#2A211C" stroke-width="3" />
+                <path d="M142,205 Q110,155 88,165 Q115,185 142,205 Z" fill="#5D8A66" stroke="#2A211C" stroke-width="2.5" />
+                <path d="M142,205 Q145,135 168,140 Q162,175 142,205 Z" fill="#4A7352" stroke="#2A211C" stroke-width="2.5" />
+                <path d="M142,205 Q182,160 198,175 Q172,192 142,205 Z" fill="#5D8A66" stroke="#2A211C" stroke-width="2.5" />
+
+                <!-- Golden Sunbeam -->
+                <polygon points="540,24 770,24 610,380 290,380" fill="#F6CF7E" opacity="0.45" />
+
+                <!-- Cozy Sofa -->
+                <rect x="210" y="180" width="480" height="135" rx="26" fill="#D9825B" stroke="#2A211C" stroke-width="3.5" />
+                <rect x="245" y="232" width="205" height="52" rx="14" fill="#E59A54" stroke="#2A211C" stroke-width="3" />
+                <rect x="450" y="232" width="205" height="52" rx="14" fill="#E59A54" stroke="#2A211C" stroke-width="3" />
+                <rect x="195" y="210" width="48" height="105" rx="18" fill="#C86D44" stroke="#2A211C" stroke-width="3.5" />
+                <rect x="657" y="210" width="48" height="105" rx="18" fill="#C86D44" stroke="#2A211C" stroke-width="3.5" />
+                <rect x="235" y="315" width="16" height="28" rx="4" fill="#593A27" stroke="#2A211C" stroke-width="3" />
+                <rect x="649" y="315" width="16" height="28" rx="4" fill="#593A27" stroke="#2A211C" stroke-width="3" />
+
+                <!-- Curled Orange Tabby Bathed in Sunbeam -->
+                <g id="act5-cat-body" style="transform-origin: 540px 220px; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);" transform="translate(465, 180)">
+                  <ellipse cx="75" cy="42" rx="74" ry="38" fill="#F2C97D" opacity="0.55" />
+                  <ellipse cx="74" cy="40" rx="58" ry="29" fill="#E89352" stroke="#2A211C" stroke-width="3.5" />
+                  <path d="M58,14 Q65,26 58,36 M76,13 Q83,25 76,35 M94,16 Q100,27 93,37" fill="none" stroke="#B55624" stroke-width="4" stroke-linecap="round" />
+                  <path d="M124,44 Q112,68 68,66 Q38,65 34,54" fill="none" stroke="#2A211C" stroke-width="12" stroke-linecap="round" />
+                  <path d="M124,44 Q112,68 68,66 Q38,65 34,54" fill="none" stroke="#E08444" stroke-width="6.5" stroke-linecap="round" />
+                  <circle cx="36" cy="34" r="23" fill="#E89352" stroke="#2A211C" stroke-width="3.5" />
+                  <polygon points="18,20 15,4 30,13" fill="#E89352" stroke="#2A211C" stroke-width="3" stroke-linejoin="round" />
+                  <polygon points="42,13 55,4 54,20" fill="#E89352" stroke="#2A211C" stroke-width="3" stroke-linejoin="round" />
+                  <path d="M23,33 Q29,38 34,33 M39,33 Q45,38 50,33" fill="none" stroke="#2A211C" stroke-width="2.6" stroke-linecap="round" />
+                  <circle cx="36" cy="39" r="2.8" fill="#C86D44" />
+                </g>
+
+                <rect x="0" y="343" width="900" height="37" fill="#DEC196" stroke="#2A211C" stroke-width="3.5" />
+              </svg>
+            </div>
+
+            <!-- Final Closing Beat & Interactive Prompt -->
+            <div class="mt-6 story-card-light p-5 sm:p-7 text-center max-w-3xl mx-auto">
+              <p class="font-serif-editorial text-lg sm:text-xl md:text-2xl font-semibold text-[#2A211C] leading-snug mb-3">
+                “Ten thousand years later, their genome has barely changed. They never truly surrendered the wild—they simply decided your sofa was worth staying for.”
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="pet-cat-btn" type="button" class="px-5 py-2.5 rounded-full bg-[#C86D44] hover:bg-[#B55C35] text-[#FAF3E6] font-semibold text-xs sm:text-sm border-2 border-[#2A211C] shadow-[3px_3px_0px_#2A211C] active:translate-y-0.5 transition-all cursor-pointer">
+                  Pet the Cat ♥
+                </button>
+                <button id="back-to-top-btn" type="button" class="px-5 py-2.5 rounded-full bg-[#FAF3E6] hover:bg-[#F2C97D] text-[#2A211C] font-semibold text-xs sm:text-sm border-2 border-[#2A211C] shadow-[3px_3px_0px_#2A211C] active:translate-y-0.5 transition-all cursor-pointer">
+                  ↑ Return to the Beginning
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -309,77 +301,161 @@
       <!-- =================================================================== -->
       <!-- ACT IV: THE SHIP'S RATTERS (0.74 - 0.88)                            -->
       <!-- =================================================================== -->
-      <section id="act4-layer" class="scene-layer" style="opacity: 0; visibility: hidden; z-index: 30;" aria-label="Act IV: The Ship's Ratters">
-        <div id="act4-sway-wrapper" class="w-full h-full" style="transform-origin: 50% 15%;">
-          <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-            <rect width="1440" height="900" fill="#2A201B" />
-            <g stroke="#18120F" stroke-width="4" fill="#3D2E26">
-              <rect x="0" y="0" width="1440" height="180" />
-              <rect x="0" y="180" width="1440" height="190" fill="#47362D" />
-              <rect x="0" y="370" width="1440" height="200" fill="#3B2C24" />
-              <rect x="0" y="570" width="1440" height="330" fill="#2E221C" />
-            </g>
+      <section id="act4-layer" class="scene-layer" style="opacity: 0; visibility: hidden; z-index: 32;" aria-label="Act IV: The Ship's Ratters">
+        <div class="w-full h-full flex items-center justify-center px-4 sm:px-8 md:px-16" style="background: linear-gradient(180deg, #2C221E 0%, #1C191A 100%); color: #FAF3E6;">
+          <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Below-Deck Swaying Lantern Illustration -->
+            <div class="lg:col-span-7 rounded-3xl overflow-hidden border-[3px] border-[#E59A54]/70 shadow-[8px_8px_0px_#0D0F14] bg-[#261D19]">
+              <div id="act4-sway-wrapper" style="transform-origin: 50% 0%; will-change: transform;">
+                <svg viewBox="0 0 720 440" class="w-full h-auto block" role="img" aria-label="Cozy cell-shaded below-deck ship scene with swaying amber lantern, wooden cargo barrels, and a confident tabby cat">
+                  <rect width="720" height="440" fill="#362721" />
+                  <line x1="0" y1="90" x2="720" y2="90" stroke="#241915" stroke-width="4" />
+                  <line x1="0" y1="180" x2="720" y2="180" stroke="#241915" stroke-width="4" />
+                  <line x1="0" y1="270" x2="720" y2="270" stroke="#241915" stroke-width="4" />
+                  <line x1="0" y1="360" x2="720" y2="360" stroke="#241915" stroke-width="4" />
 
-            <!-- Timber Ribs -->
-            <path d="M120,0 Q70,450 150,900 L210,900 Q130,450 180,0 Z" fill="#594236" stroke="#18120F" stroke-width="4" />
-            <path d="M1260,0 Q1310,450 1230,900 L1290,900 Q1370,450 1320,0 Z" fill="#594236" stroke="#18120F" stroke-width="4" />
+                  <!-- Porthole -->
+                  <circle cx="145" cy="145" r="54" fill="#1E2B3C" stroke="#241915" stroke-width="8" />
+                  <circle cx="145" cy="145" r="54" fill="none" stroke="#8C6239" stroke-width="4" />
+                  <path d="M93,155 Q120,145 145,155 T197,155 L197,199 L93,199 Z" fill="#2B4C65" />
+                  <circle cx="130" cy="122" r="2" fill="#FAF3E6" />
+                  <circle cx="164" cy="115" r="2.5" fill="#F2C97D" />
 
-            <!-- Cargo Barrels & Crates -->
-            <g transform="translate(260, 480)">
-              <rect x="0" y="80" width="190" height="210" rx="28" fill="#6E4A35" stroke="#18120F" stroke-width="4" />
-              <line x1="4" y1="130" x2="186" y2="130" stroke="#18120F" stroke-width="6" />
-              <line x1="4" y1="240" x2="186" y2="240" stroke="#18120F" stroke-width="6" />
+                  <!-- Swinging Lantern Group -->
+                  <g id="act4-lantern-group" style="transform-origin: 485px 0px;">
+                    <polygon points="485,95 270,440 690,440" fill="#F2C97D" opacity="0.16" />
+                    <line x1="485" y1="0" x2="485" y2="62" stroke="#1A1310" stroke-width="4" />
+                    <rect x="466" y="62" width="38" height="48" rx="8" fill="#F5B841" stroke="#1A1310" stroke-width="3.5" />
+                    <rect x="460" y="56" width="50" height="10" rx="4" fill="#6E472B" stroke="#1A1310" stroke-width="3" />
+                    <rect x="460" y="108" width="50" height="10" rx="4" fill="#6E472B" stroke="#1A1310" stroke-width="3" />
+                  </g>
 
-              <rect x="210" y="120" width="210" height="170" rx="12" fill="#82583E" stroke="#18120F" stroke-width="4" />
-              <line x1="210" y1="120" x2="420" y2="290" stroke="#18120F" stroke-width="4" />
-            </g>
+                  <!-- Cargo Crates -->
+                  <rect x="75" y="275" width="155" height="125" rx="8" fill="#7A4E2D" stroke="#1A1310" stroke-width="3.5" />
+                  <line x1="75" y1="275" x2="230" y2="400" stroke="#59371E" stroke-width="5" />
+                  <rect x="470" y="255" width="175" height="145" rx="10" fill="#8C5932" stroke="#1A1310" stroke-width="3.5" />
+                  <line x1="470" y1="305" x2="645" y2="305" stroke="#1A1310" stroke-width="3" />
+                  <line x1="470" y1="355" x2="645" y2="355" stroke="#1A1310" stroke-width="3" />
 
-            <!-- Ship's Ratter Cat Perched on Cargo Barrel -->
-            <g transform="translate(310, 415)">
-              <path d="M88,136 Q135,144 148,122" fill="none" stroke="#8C583A" stroke-width="11" stroke-linecap="round" />
-              <path d="M88,136 Q135,144 148,122" fill="none" stroke="#18120F" stroke-width="3.5" stroke-linecap="round" />
-              <path d="M32,142 C28,92 48,68 72,70 C96,72 104,104 94,142 Z" fill="#9E6847" stroke="#18120F" stroke-width="3.5" />
-              <circle cx="62" cy="54" r="25" fill="#9E6847" stroke="#18120F" stroke-width="3.5" />
-              <polygon points="42,38 40,14 58,32" fill="#9E6847" stroke="#18120F" stroke-width="3" />
-              <polygon points="82,38 84,14 66,32" fill="#9E6847" stroke="#18120F" stroke-width="3" />
-              <ellipse cx="53" cy="54" rx="5.5" ry="4.5" fill="#F2C97D" />
-              <ellipse cx="71" cy="54" rx="5.5" ry="4.5" fill="#F2C97D" />
-            </g>
+                  <!-- Confident Ship's Cat Perched on Cargo Crate -->
+                  <g transform="translate(505, 132)">
+                    <path d="M98,108 Q132,96 126,64" fill="none" stroke="#1A1310" stroke-width="13" stroke-linecap="round" />
+                    <path d="M98,108 Q132,96 126,64" fill="none" stroke="#D97B38" stroke-width="7" stroke-linecap="round" />
+                    <path d="M35,123 Q36,68 68,66 Q98,66 102,123 Z" fill="#E89352" stroke="#1A1310" stroke-width="3.5" />
+                    <circle cx="72" cy="96" r="13" fill="none" stroke="#9E471B" stroke-width="4" />
+                    <path d="M40,46 L37,20 L54,32 Q66,29 78,32 L95,20 L92,46 Q96,66 66,70 Q36,66 40,46 Z" fill="#E89352" stroke="#1A1310" stroke-width="3.5" stroke-linejoin="round" />
+                    <circle cx="54" cy="48" r="5.5" fill="#F7C844" stroke="#1A1310" stroke-width="2" />
+                    <circle cx="54" cy="48" r="2.2" fill="#1A1310" />
+                    <circle cx="78" cy="48" r="5.5" fill="#F7C844" stroke="#1A1310" stroke-width="2" />
+                    <circle cx="78" cy="48" r="2.2" fill="#1A1310" />
+                    <polygon points="63,56 69,56 66,60" fill="#C86D44" />
+                  </g>
 
-            <!-- Swinging Ship Lantern -->
-            <g id="act4-lantern-group" transform="translate(720, 0)" style="transform-origin: 0px 0px;">
-              <circle cx="0" cy="235" r="240" fill="#F2B857" opacity="0.22" />
-              <line x1="0" y1="0" x2="0" y2="175" stroke="#18120F" stroke-width="5" />
-              <rect x="-24" y="175" width="48" height="16" rx="6" fill="#4A3B32" stroke="#18120F" stroke-width="3" />
-              <polygon points="-20,191 20,191 26,245 -26,245" fill="#FFF0A8" stroke="#18120F" stroke-width="3.5" />
-              <rect x="-28" y="245" width="56" height="14" rx="6" fill="#4A3B32" stroke="#18120F" stroke-width="3" />
-            </g>
-          </svg>
-        </div>
-
-        <!-- Act IV Story Card -->
-        <div class="absolute inset-0 flex items-end justify-start p-6 sm:p-12 md:p-16 pointer-events-none">
-          <div class="max-w-lg story-card-dark p-6 sm:p-7 pointer-events-auto">
-            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#F2C97D] mb-2">
-              <span>Act IV</span>
-              <span>•</span>
-              <span>Roman &amp; Viking Trade Routes</span>
+                  <rect x="0" y="400" width="720" height="40" fill="#241915" />
+                </svg>
+              </div>
             </div>
-            <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#FAF3E6] mb-3">
-              The Ship’s Ratters
-            </h2>
-            <p class="text-sm sm:text-base text-[#EAE0D5] leading-relaxed">
-              Grain ships and Viking longboats carried cats across open oceans to guard rigging and rations—scattering a single feline lineage across continents.
-            </p>
+
+            <!-- Copy Card -->
+            <div class="lg:col-span-5 story-card-dark p-6 sm:p-8 pointer-events-auto">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#F2C97D] mb-2">
+                <span>Act IV</span>
+                <span>•</span>
+                <span>Roman &amp; Viking Trade Routes</span>
+              </div>
+              <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#FAF3E6] mb-3">
+                The Ship’s Ratters
+              </h2>
+              <p class="text-sm sm:text-base text-[#E4DAD0] leading-relaxed mb-3">
+                Wherever human trade routes reached—across the Roman Empire, along the Silk Road, and aboard Viking longboats—cats sailed as indispensable crewmates, protecting vital grain stores and rope rigging from gnawing stowaways.
+              </p>
+              <p class="text-sm sm:text-base text-[#E4DAD0] leading-relaxed">
+                Ancient DNA shows that the classic <strong>blotched tabby coat</strong> only emerged in the Middle Ages—spreading rapidly from port to port as humans selected cats for companionship as much as skill.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- =================================================================== -->
-      <!-- ACT III: THE TEMPLE & THE HEARTH (~3,500 BP) (0.58 - 0.76)          -->
+      <!-- ACT III: THE TEMPLE & THE HEARTH (~3,500 BP) (0.59 - 0.76)          -->
       <!-- =================================================================== -->
-      <section id="act3-layer" class="scene-layer" style="opacity: 0; visibility: hidden; z-index: 25;" aria-label="Act III: The Temple and The Hearth">
-        <!-- Full-Viewport Warm Cell-Shaded Egyptian Interior & Running Mouse SVG -->
+      <section id="act3-layer" class="scene-layer" style="opacity: 0; visibility: hidden; z-index: 28;" aria-label="Act III: The Temple and The Hearth">
+        <!-- Warm Limestone & Hearth Background -->
+        <div class="w-full h-full flex items-center justify-center px-4 sm:px-10 md:px-16" style="background: linear-gradient(180deg, #F4E6CC 0%, #EAD4AC 100%);">
+          <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Story Card from final_project.html -->
+            <div class="lg:col-span-5 order-2 lg:order-1 story-card-light p-6 sm:p-8 bg-[#FAF3E6] pointer-events-auto">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#26466D] mb-2">
+                <span>Act III</span>
+                <span>•</span>
+                <span>Ancient Egypt (~3,500 BP)</span>
+              </div>
+              <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A211C] mb-3">
+                The Temple &amp; The Hearth
+              </h2>
+              <p class="text-sm sm:text-base text-[#3D312A] leading-relaxed mb-3">
+                In ancient Egypt, cats were simply called <em>Miw</em>—“he or she who mews”—and revered as living emblems of grace, protection, and the goddess Bastet.
+              </p>
+              <p class="text-sm sm:text-base text-[#3D312A] leading-relaxed">
+                Temple sculptures cast the cat in bronze and gold leaf, yet tomb paintings show cats curled beneath wooden dining chairs—trading desert heat for cool limestone floors and human companionship.
+              </p>
+            </div>
+
+            <!-- Split Scene Illustration from final_project.html -->
+            <div class="lg:col-span-7 order-1 lg:order-2 rounded-3xl overflow-hidden border-[3px] border-[#2A211C] shadow-[8px_8px_0px_#2A211C] bg-[#FAF0DC]">
+              <svg viewBox="0 0 720 450" class="w-full h-auto block" role="img" aria-label="Split cell-shaded illustration showing a sacred gold-collared Egyptian cat on the left and a cozy tabby curled under a wooden chair on the right">
+                <!-- Left Half: Sunlit Limestone Temple -->
+                <rect x="0" y="0" width="360" height="450" fill="#F5E3C1" />
+                <rect x="35" y="0" width="48" height="390" fill="#E6CCA0" stroke="#2A211C" stroke-width="3" />
+                <rect x="265" y="0" width="48" height="390" fill="#E6CCA0" stroke="#2A211C" stroke-width="3" />
+                <circle cx="178" cy="95" r="46" fill="#E59A54" stroke="#2A211C" stroke-width="3" />
+
+                <!-- Sacred Bastet Statue Silhouette on Pedestal -->
+                <rect x="115" y="325" width="126" height="65" rx="6" fill="#D4AF37" stroke="#2A211C" stroke-width="3.5" />
+                <rect x="132" y="340" width="92" height="35" fill="#26466D" stroke="#2A211C" stroke-width="2.5" />
+                <path d="M154,325 L158,215 Q160,192 178,192 Q196,192 198,215 L204,325 Z" fill="#2A211C" />
+                <path d="M158,196 L156,154 L170,174 L186,174 L200,154 L198,196 Q198,214 178,214 Q158,214 158,196 Z" fill="#2A211C" />
+                <path d="M158,216 Q178,232 198,216" fill="none" stroke="#D4AF37" stroke-width="8" stroke-linecap="round" />
+                <path d="M161,223 Q178,237 195,223" fill="none" stroke="#26466D" stroke-width="4" stroke-linecap="round" />
+                <circle cx="163" cy="178" r="5" fill="none" stroke="#D4AF37" stroke-width="2.5" />
+
+                <!-- Divider Line -->
+                <line x1="360" y1="0" x2="360" y2="450" stroke="#2A211C" stroke-width="4" />
+
+                <!-- Right Half: Warm Shadowed Domestic Hearth -->
+                <rect x="360" y="0" width="360" height="450" fill="#DFC298" />
+                <path d="M360,120 L720,40 L720,450 L360,450 Z" fill="#EBD3AE" />
+
+                <!-- Stylized Egyptian Wooden Chair -->
+                <path d="M430,115 L455,115 L468,285 L635,285 L635,308 L445,308 Z" fill="#9E522B" stroke="#2A211C" stroke-width="3.5" stroke-linejoin="round" />
+                <rect x="455" y="308" width="18" height="82" fill="#7D3E1E" stroke="#2A211C" stroke-width="3" />
+                <rect x="605" y="308" width="18" height="82" fill="#7D3E1E" stroke="#2A211C" stroke-width="3" />
+
+                <!-- Cozy Orange Tabby Curled Under the Chair -->
+                <g transform="translate(488, 326)">
+                  <ellipse cx="55" cy="38" rx="52" ry="26" fill="#E89352" stroke="#2A211C" stroke-width="3.5" />
+                  <path d="M25,44 Q58,34 95,46 Q82,62 45,62 Q22,60 25,44 Z" fill="#C96F34" />
+                  <circle cx="28" cy="32" r="20" fill="#E89352" stroke="#2A211C" stroke-width="3.5" />
+                  <polygon points="12,20 10,6 23,14" fill="#E89352" stroke="#2A211C" stroke-width="3" stroke-linejoin="round" />
+                  <polygon points="34,14 44,5 44,20" fill="#E89352" stroke="#2A211C" stroke-width="3" stroke-linejoin="round" />
+                  <path d="M17,31 Q22,35 26,31 M31,31 Q36,35 40,31" fill="none" stroke="#2A211C" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="28" cy="36" r="2.5" fill="#C86D44" />
+                </g>
+
+                <!-- Limestone Floor -->
+                <rect x="0" y="390" width="720" height="60" fill="#C8AD82" stroke="#2A211C" stroke-width="3.5" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ACT II: THE GRAIN & THE CROSSING — POUNCING CAT & MOUSE (0.44-0.60) -->
+      <!-- =================================================================== -->
+      <section id="act2-layer" class="scene-layer" style="opacity: 0; visibility: hidden; z-index: 25;" aria-label="Act II: The Grain and The Crossing">
+        <!-- Full-Viewport Warm Cell-Shaded Granary/Storehouse Interior & Running Mouse SVG -->
         <svg class="w-full h-full block" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
           <defs>
             <linearGradient id="egyptWallGrad" x1="0" y1="0" x2="1" y2="1">
@@ -397,7 +473,7 @@
             </linearGradient>
           </defs>
 
-          <!-- Sandstone Room Walls & Floor -->
+          <!-- Sandstone Granary Walls & Floor -->
           <rect width="1440" height="635" fill="url(#egyptWallGrad)" />
           <rect y="635" width="1440" height="265" fill="url(#egyptFloorGrad)" />
           <line x1="0" y1="635" x2="1440" y2="635" stroke="#2A211C" stroke-width="3.5" />
@@ -409,7 +485,7 @@
             <polygon points="46,520 334,520 265,785 -140,785" fill="#FFE7B8" opacity="0.42" />
           </g>
 
-          <!-- Back-Left Terracotta Amphora Jars -->
+          <!-- Back-Left Terracotta Grain Amphora Jars -->
           <g transform="translate(15, 295)">
             <path d="M35,55 L95,55 L92,82 C125,112 128,235 104,315 L26,315 C2,235 5,112 38,82 Z" fill="#A95C3A" stroke="#2A211C" stroke-width="3.5" />
             <rect x="28" y="44" width="74" height="14" rx="6" fill="#BA6944" stroke="#2A211C" stroke-width="3" />
@@ -423,7 +499,7 @@
             <path d="M22,115 L36,105 L50,115 L64,105 L78,115 L94,105" fill="none" stroke="#2A211C" stroke-width="2.5" stroke-linejoin="round" />
           </g>
 
-          <!-- Prominent Lotus-Decorated Sandstone Column on Left -->
+          <!-- Prominent Lotus-Decorated Pillar on Left -->
           <g transform="translate(115, 0)">
             <rect x="24" y="0" width="322" height="585" fill="#EBD7B7" stroke="#2A211C" stroke-width="4" />
             <rect x="245" y="0" width="99" height="585" fill="#D5BC96" />
@@ -455,7 +531,7 @@
             </g>
           </g>
 
-          <!-- Wooden Egyptian Stool & Foreground Table on Right -->
+          <!-- Wooden Stool & Foreground Table on Right -->
           <g transform="translate(1205, 470)">
             <rect x="28" y="34" width="20" height="230" fill="#7D4C2D" stroke="#2A211C" stroke-width="3.5" />
             <rect x="185" y="34" width="20" height="230" fill="#663C22" stroke="#2A211C" stroke-width="3.5" />
@@ -493,7 +569,7 @@
         <!-- Optional Local Background File (`act3_bg.jfif` loads seamlessly if present) -->
         <img
           src="act3_bg.jfif"
-          alt="Ancient Egyptian interior with lotus column, sunlit doorway, and fleeing mouse"
+          alt="Warm mudbrick interior with grain amphorae, sunlit doorway, and fleeing mouse"
           class="absolute inset-0 w-full h-full object-cover object-center"
           onerror="this.style.display='none';"
         />
@@ -507,56 +583,21 @@
                 <path d="M585,165 C655,85 735,12 812,6 C834,4 842,26 822,40 C752,85 685,148 635,205 Z" fill="#FAF3E6" />
                 <path d="M355,345 C425,245 505,172 595,165 C655,160 695,215 735,245 C775,268 825,275 845,295 C858,312 842,332 818,325 C778,312 735,288 698,295 C655,305 615,375 555,445 C485,525 385,565 295,635 C255,668 205,725 162,735 C134,742 122,712 145,688 C195,635 255,585 295,535 L265,525 C195,555 95,605 28,628 C4,636 -10,608 12,588 C75,532 165,485 235,445 Z" fill="#FAF3E6" />
               </g>
-
-              <!-- Raised Striped Tail -->
               <path d="M585,165 C655,85 735,12 812,6 C834,4 842,26 822,40 C752,85 685,148 635,205 Z" fill="#E89347" stroke="#2A211C" stroke-width="3.8" stroke-linejoin="round" />
               <path d="M645,112 Q662,124 674,138 M695,68 Q712,80 722,94 M748,30 Q762,42 770,56" fill="none" stroke="#B85B28" stroke-width="6.5" stroke-linecap="round" />
-
-              <!-- Back Right Hind Leg Kicking Mid-Air -->
               <path d="M665,245 C715,265 785,272 835,290 C856,298 852,328 824,324 C775,315 725,288 678,296 Z" fill="#D97E36" stroke="#2A211C" stroke-width="3.8" stroke-linejoin="round" />
-
-              <!-- Far Outstretched Front Paw -->
               <path d="M258,478 C178,512 85,555 20,584 C-4,595 6,628 34,622 C102,606 195,562 275,526 Z" fill="#D97E36" stroke="#2A211C" stroke-width="3.8" stroke-linejoin="round" />
-              <path d="M95,555 Q106,572 102,588 M148,530 Q160,548 156,564" fill="none" stroke="#A84F22" stroke-width="5.5" stroke-linecap="round" />
-
-              <!-- Lithe Leaping Orange Tabby Torso -->
               <path d="M342,355 C418,242 505,168 595,162 C652,158 692,208 725,248 C705,282 668,298 632,296 C592,358 538,448 455,508 C398,548 345,568 292,555 C265,502 295,418 342,355 Z" fill="#E89347" stroke="#2A211C" stroke-width="4" stroke-linejoin="round" />
-              <path d="M405,525 C478,482 552,402 605,312 C588,308 572,302 555,318 C498,395 435,465 368,512 Z" fill="#FBE8CE" />
-              <path d="M475,212 Q495,245 482,272 M525,182 Q545,218 532,248 M575,168 Q592,205 578,235 M658,205 Q645,238 656,262" fill="none" stroke="#B85B28" stroke-width="7.5" stroke-linecap="round" />
-
-              <!-- Near Outstretched Front Pouncing Paw -->
               <path d="M352,475 C285,545 205,622 142,684 C122,704 134,738 164,732 C215,720 285,652 365,578 C398,548 418,515 415,485 Z" fill="#E89347" stroke="#2A211C" stroke-width="4" stroke-linejoin="round" />
-              <path d="M148,708 L164,696 M162,722 L178,708" fill="none" stroke="#2A211C" stroke-width="2.8" stroke-linecap="round" />
-              <path d="M235,602 Q252,616 248,634 M282,555 Q300,570 296,588" fill="none" stroke="#B85B28" stroke-width="6" stroke-linecap="round" />
-
-              <!-- Expressive Pouncing Cat Head -->
               <g transform="translate(265, 385) rotate(-8)">
                 <path d="M-82,-45 L-92,-135 L-22,-78 Z" fill="#E89347" stroke="#2A211C" stroke-width="4" stroke-linejoin="round" />
-                <path d="M-72,-54 L-78,-114 L-34,-74 Z" fill="#F4B393" />
                 <path d="M72,-45 L88,-135 L18,-78 Z" fill="#E89347" stroke="#2A211C" stroke-width="4" stroke-linejoin="round" />
-                <path d="M62,-54 L74,-114 L30,-74 Z" fill="#F4B393" />
                 <path d="M-98,-8 C-102,-72 -56,-98 0,-98 C56,-98 102,-72 98,-8 C94,48 54,82 0,82 C-54,82 -94,48 -98,-8 Z" fill="#E89347" stroke="#2A211C" stroke-width="4" />
-                <path d="M-56,18 C-48,56 -22,78 0,78 C22,78 48,56 56,18 C32,28 -32,28 -56,18 Z" fill="#FBE8CE" />
-                <path d="M-30,-74 L-16,-50 L0,-68 L16,-50 L30,-74" fill="none" stroke="#B85B28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-                <g transform="translate(-44, -14)">
-                  <ellipse cx="0" cy="0" rx="22" ry="19" fill="#F2C97D" stroke="#2A211C" stroke-width="3.2" />
-                  <ellipse cx="-4" cy="2" rx="9" ry="13" fill="#141116" />
-                  <circle cx="-9" cy="-4" r="4" fill="#FAF3E6" />
-                </g>
-                <g transform="translate(42, -14)">
-                  <ellipse cx="0" cy="0" rx="22" ry="19" fill="#F2C97D" stroke="#2A211C" stroke-width="3.2" />
-                  <ellipse cx="-4" cy="2" rx="9" ry="13" fill="#141116" />
-                  <circle cx="-9" cy="-4" r="4" fill="#FAF3E6" />
-                </g>
+                <ellipse cx="-44" cy="-14" rx="22" ry="19" fill="#F2C97D" stroke="#2A211C" stroke-width="3.2" />
+                <ellipse cx="-48" cy="-12" rx="9" ry="13" fill="#141116" />
+                <ellipse cx="42" cy="-14" rx="22" ry="19" fill="#F2C97D" stroke="#2A211C" stroke-width="3.2" />
+                <ellipse cx="38" cy="-12" rx="9" ry="13" fill="#141116" />
                 <path d="M-10,16 L10,16 L0,27 Z" fill="#D9756C" stroke="#2A211C" stroke-width="2.5" stroke-linejoin="round" />
-                <path d="M-24,32 Q0,42 24,32 C22,56 10,66 0,66 C-10,66 -22,56 -24,32 Z" fill="#9E3B3B" stroke="#2A211C" stroke-width="3" stroke-linejoin="round" />
-                <path d="M-12,56 Q0,48 12,56 C8,63 -8,63 -12,56 Z" fill="#E87A7A" />
-                <g stroke="#2A211C" stroke-width="2.2" stroke-linecap="round">
-                  <line x1="-54" y1="22" x2="-118" y2="14" />
-                  <line x1="-56" y1="32" x2="-120" y2="34" />
-                  <line x1="54" y1="22" x2="118" y2="14" />
-                  <line x1="56" y1="32" x2="120" y2="34" />
-                </g>
               </g>
             </g>
           </svg>
@@ -572,77 +613,9 @@
           />
         </div>
 
-        <!-- Act III Story Card (Anchored Top-Left so Pounce Trajectory Stays Unobstructed) -->
+        <!-- Act II Story Card (Anchored Top-Left so Pounce Trajectory Stays Unobstructed) -->
         <div id="act3-card-wrapper" class="absolute inset-0 flex items-start justify-start p-6 sm:p-12 md:p-16 pointer-events-none" style="z-index: 10;">
           <div class="mt-12 max-w-md story-card-light p-6 sm:p-7 pointer-events-auto">
-            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C86D44] mb-2">
-              <span>Act III</span>
-              <span>•</span>
-              <span>Ancient Egypt (~3,500 BP)</span>
-            </div>
-            <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A211C] mb-3">
-              The Temple &amp; The Hearth
-            </h2>
-            <p class="text-sm sm:text-base text-[#3D312A] leading-relaxed">
-              Elevated to <em>Miw</em> and bound to Bastet, the hunter stepped indoors—trading wild anonymity for sacred protection and warm stone.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================== -->
-      <!-- ACT II: THE GRAIN & THE CROSSING (~10,000-9,500 BP) (0.44 - 0.59)   -->
-      <!-- =================================================================== -->
-      <section id="act2-layer" class="scene-layer opacity-0" aria-label="Act II: The Grain and The Crossing">
-        <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-          <!-- Warm Golden Wheat & Terracotta Granary Sky -->
-          <rect width="1440" height="580" fill="#EBB463" />
-          <!-- Sun-Bleached Mediterranean Indigo Sea on Lower Half -->
-          <rect y="560" width="1440" height="340" fill="#3B5B78" />
-
-          <!-- Mudbrick Granary Cutaway on Left -->
-          <g transform="translate(80, 140)">
-            <path d="M40,420 L40,180 C40,70 280,70 280,180 L280,420 Z" fill="#C86D44" stroke="#2A211C" stroke-width="4" />
-            <!-- Interior Golden Grain Mound -->
-            <path d="M58,416 L58,250 Q160,185 262,250 L262,416 Z" fill="#F2C97D" stroke="#2A211C" stroke-width="3" />
-            <!-- Scurrying Cell-Shaded Mice Group (animated by scroll) -->
-            <g id="act2-mice-group" transform="translate(85, 378)">
-              <ellipse cx="22" cy="18" rx="18" ry="11" fill="#8C7B70" stroke="#2A211C" stroke-width="2.5" />
-              <circle cx="36" cy="10" r="6" fill="#A69488" stroke="#2A211C" stroke-width="2" />
-              <path d="M4,18 Q-12,12 -16,20" fill="none" stroke="#2A211C" stroke-width="2" stroke-linecap="round" />
-
-              <ellipse cx="92" cy="22" rx="16" ry="10" fill="#78685E" stroke="#2A211C" stroke-width="2.5" />
-              <circle cx="105" cy="14" r="5.5" fill="#9E8C80" stroke="#2A211C" stroke-width="2" />
-              <path d="M76,22 Q62,16 58,24" fill="none" stroke="#2A211C" stroke-width="2" stroke-linecap="round" />
-            </g>
-          </g>
-
-          <!-- Background Cell-Shaded Waves -->
-          <path d="M0,575 Q180,545 360,575 T720,575 T1080,575 T1440,575 L1440,900 L0,900 Z" fill="#4B6E8C" stroke="#2A211C" stroke-width="3" />
-
-          <!-- Wooden Neolithic Boat Gliding Left-to-Right Toward Cyprus -->
-          <g id="act2-boat-group" transform="translate(520, 485)">
-            <!-- Simple Sail -->
-            <path d="M135,10 L135,115 L220,105 Z" fill="#FAF3E6" stroke="#2A211C" stroke-width="3" stroke-linejoin="round" />
-            <line x1="135" y1="5" x2="135" y2="130" stroke="#2A211C" stroke-width="4.5" />
-            <!-- Seated Human Figure Cradling the Wildcat -->
-            <circle cx="92" cy="72" r="14" fill="#D98B5F" stroke="#2A211C" stroke-width="3" />
-            <path d="M72,125 C72,95 112,95 112,125 Z" fill="#FAF3E6" stroke="#2A211C" stroke-width="3" />
-            <!-- Orange Wildcat Safe in Arms -->
-            <circle cx="110" cy="96" r="10" fill="#E89347" stroke="#2A211C" stroke-width="2.5" />
-            <polygon points="103,88 103,79 110,86" fill="#E89347" stroke="#2A211C" stroke-width="2" />
-            <polygon points="117,88 117,79 110,86" fill="#E89347" stroke="#2A211C" stroke-width="2" />
-            <!-- Wooden Hull -->
-            <path d="M15,115 Q135,140 265,115 L235,165 Q135,180 45,165 Z" fill="#9E5B36" stroke="#2A211C" stroke-width="3.5" stroke-linejoin="round" />
-          </g>
-
-          <!-- Foreground Waves -->
-          <path d="M0,645 Q220,615 440,645 T880,645 T1320,645 L1440,655 L1440,900 L0,900 Z" fill="#32506B" stroke="#2A211C" stroke-width="3" />
-        </svg>
-
-        <!-- Act II Story Card -->
-        <div class="absolute inset-0 flex items-start p-6 sm:p-12 md:p-16 pointer-events-none">
-          <div class="mt-12 max-w-lg story-card-light p-6 sm:p-7 pointer-events-auto">
             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C86D44] mb-2">
               <span>Act II</span>
               <span>•</span>
@@ -652,7 +625,7 @@
               The Grain &amp; The Crossing
             </h2>
             <p class="text-sm sm:text-base text-[#3D312A] leading-relaxed">
-              Wheat drew the mice; mice drew the wildcat. Neither species negotiated—both simply stayed. Until someone carried a cat across open sea to Cyprus and buried it beside a human, shells at its side.
+              Wheat drew the mice; mice drew the hunter. Farmers welcomed the silent pest-controllers—and by 9,500 years ago, seafarers carried a tamed wildcat across the Mediterranean to Cyprus, burying it beside a human with seashells.
             </p>
           </div>
         </div>
@@ -947,8 +920,6 @@
       const act1Cards = document.getElementById('act1-cards');
 
       const act2Layer = document.getElementById('act2-layer');
-      const act2MiceGroup = document.getElementById('act2-mice-group');
-      const act2BoatGroup = document.getElementById('act2-boat-group');
 
       const act3Layer = document.getElementById('act3-layer');
       const act3PouncingCat = document.getElementById('act3-pouncing-cat');
@@ -1372,93 +1343,71 @@
         progressBar.style.width = `${(p * 100).toFixed(2)}%`;
 
         // ---------------------------------------------------------------------
-        // 1. HERO ZOOM INTO RIGHT EYE (0.00 -> 0.21) + PUPIL BRIDGE (0.18 -> 0.23)
+        // 1. HERO -> RIGHT-EYE ZOOM -> PUPIL MATCH-CUT -> ACT I PAN-OUT (0.00 - 0.44)
         // ---------------------------------------------------------------------
-        const heroZoomT = smoothstep(0.00, 0.20, p);
-        const heroScale = 1 + Math.pow(heroZoomT, 1.85) * 17;
-        const heroAlpha = 1 - smoothstep(0.185, 0.215, p);
-
-        heroLayer.style.opacity = heroAlpha.toFixed(3);
-        heroLayer.style.visibility = heroAlpha <= 0.01 ? 'hidden' : 'visible';
-        heroLayer.style.pointerEvents = heroAlpha > 0.5 ? 'auto' : 'none';
+        const zoomIn = smoothstep(0.0, 0.20, p);
+        const heroScale = 1 + Math.pow(zoomIn, 1.8) * 15;
+        const heroOpacity = 1 - smoothstep(0.17, 0.21, p);
         heroLayer.style.transform = `scale(${heroScale.toFixed(4)})`;
+        heroLayer.style.opacity = heroOpacity.toFixed(3);
+        heroLayer.style.visibility = heroOpacity <= 0.01 ? 'hidden' : 'visible';
 
-        const titleFade = 1 - smoothstep(0.01, 0.08, p);
+        const titleFade = 1 - smoothstep(0.01, 0.09, p);
         heroTitleBlock.style.opacity = titleFade.toFixed(3);
-        heroTitleBlock.style.transform = `translate3d(0, ${(-p * 180).toFixed(1)}px, 0)`;
-        heroVignette.style.opacity = (1 - smoothstep(0.05, 0.16, p)).toFixed(3);
+        heroTitleBlock.style.transform = `translateY(${(-zoomIn * 24).toFixed(1)}px)`;
+        heroVignette.style.opacity = (1 - smoothstep(0.02, 0.14, p)).toFixed(3);
 
-        const pupilIn = smoothstep(0.17, 0.205, p);
-        const pupilOut = 1 - smoothstep(0.205, 0.24, p);
-        const pupilAlpha = pupilIn * pupilOut;
-        pupilVeil.style.opacity = pupilAlpha.toFixed(3);
-        pupilVeil.style.visibility = pupilAlpha <= 0.01 ? 'hidden' : 'visible';
+        const veilIn = smoothstep(0.14, 0.19, p);
+        const veilOut = 1 - smoothstep(0.20, 0.24, p);
+        pupilVeil.style.opacity = (veilIn * veilOut).toFixed(3);
 
-        // ---------------------------------------------------------------------
-        // 2. ACT I: PAN-OUT FROM WILDCAT EYE (0.20 -> 0.28) -> WIDE SCENE -> GRASS
-        // ---------------------------------------------------------------------
-        const act1In = smoothstep(0.195, 0.225, p);
-        const act1Out = 1 - smoothstep(0.425, 0.455, p);
+        // Act I Pan-Out from Wildcat's Eye -> Wide Desert Campfire -> Grass Wipe
+        const act1In = smoothstep(0.18, 0.22, p);
+        const act1Out = 1 - smoothstep(0.42, 0.46, p);
         const act1Alpha = act1In * act1Out;
-
-        const panOutT = smoothstep(0.205, 0.285, p);
-        const zoomBackT = smoothstep(0.34, 0.42, p);
-        const act1Scale = 1 + Math.pow(1 - panOutT, 2) * 14 + zoomBackT * 0.42;
+        const panOutT = smoothstep(0.19, 0.30, p);
+        const panBackT = smoothstep(0.34, 0.44, p);
+        const act1Scale = 12 - panOutT * 11 + panBackT * 0.65;
 
         act1Layer.style.opacity = act1Alpha.toFixed(3);
         act1Layer.style.visibility = act1Alpha <= 0.01 ? 'hidden' : 'visible';
         act1Layer.style.transform = `scale(${act1Scale.toFixed(4)})`;
 
-        // Act I Story Cards visible between 0.27 and 0.36
-        const cardsIn = smoothstep(0.265, 0.295, p);
-        const cardsOut = 1 - smoothstep(0.345, 0.375, p);
-        const cardsAlpha = cardsIn * cardsOut;
-        act1Cards.style.opacity = cardsAlpha.toFixed(3);
-        act1Cards.style.transform = `translate3d(0, ${((1 - cardsIn) * 18 - (1 - cardsOut) * 16).toFixed(1)}px, 0)`;
+        const cardsIn = smoothstep(0.27, 0.31, p);
+        const cardsOut = 1 - smoothstep(0.34, 0.38, p);
+        act1Cards.style.opacity = (cardsIn * cardsOut).toFixed(3);
 
-        // 60fps Swaying Cell-Shaded Tall Grass Wipe (0.36 -> 0.48)
-        const grassRise = smoothstep(0.36, 0.43, p);
-        const grassPanOut = smoothstep(0.43, 0.48, p);
+        // ---------------------------------------------------------------------
+        // 2. 60FPS SWAYING TALL GRASS TRANSITION (0.35 - 0.48)
+        // ---------------------------------------------------------------------
+        const grassRise = smoothstep(0.35, 0.42, p);
+        const grassPanOut = smoothstep(0.42, 0.48, p);
         drawGrassWipe(grassRise, grassPanOut, timeSec);
 
         // ---------------------------------------------------------------------
-        // 3. ACT II: THE GRAIN & THE CROSSING (0.44 - 0.59)
+        // 3. ACT II: THE GRAIN & THE CROSSING — TOP-RIGHT POUNCE SWOOP (0.435 - 0.605)
         // ---------------------------------------------------------------------
         const act2In = smoothstep(0.435, 0.47, p);
         const act2Out = 1 - smoothstep(0.575, 0.605, p);
         const act2Alpha = act2In * act2Out;
-        const act2Local = clamp((p - 0.44) / 0.15, 0, 1);
+        const act2Local = clamp((p - 0.44) / 0.155, 0, 1);
 
         act2Layer.style.opacity = act2Alpha.toFixed(3);
         act2Layer.style.visibility = act2Alpha <= 0.01 ? 'hidden' : 'visible';
-        act2MiceGroup.setAttribute('transform', `translate(${(85 + act2Local * 55).toFixed(1)}, 378)`);
-        const boatBob = Math.sin(timeSec * 2.2) * 5;
-        act2BoatGroup.setAttribute('transform', `translate(${(430 + act2Local * 240).toFixed(1)}, ${(485 + boatBob).toFixed(1)})`);
-
-        // ---------------------------------------------------------------------
-        // 4. ACT III: THE TEMPLE & THE HEARTH — TOP-RIGHT POUNCE SWOOP (0.58 - 0.76)
-        // ---------------------------------------------------------------------
-        const act3In = smoothstep(0.57, 0.605, p);
-        const act3Out = 1 - smoothstep(0.735, 0.765, p);
-        const act3Alpha = act3In * act3Out;
-        const act3Local = clamp((p - 0.58) / 0.165, 0, 1);
-
-        act3Layer.style.opacity = act3Alpha.toFixed(3);
-        act3Layer.style.visibility = act3Alpha <= 0.01 ? 'hidden' : 'visible';
-        act3Layer.style.display = act3Alpha <= 0.01 ? 'none' : 'block';
-        act3Layer.style.zIndex = act3Alpha > 0.01 ? '28' : '20';
+        act2Layer.style.display = act2Alpha <= 0.01 ? 'none' : 'block';
+        act2Layer.style.zIndex = act2Alpha > 0.01 ? '25' : '20';
 
         // Quintic ease-out curve for a fluid diagonal swoop from top-right (2.6x -> 1.0x)
-        const pounceT = smoothstep(0.0, 0.78, act3Local);
+        const pounceT = smoothstep(0.0, 0.78, act2Local);
         const pounceEase = 1 - Math.pow(1 - pounceT, 3);
         const catScale = 2.6 - pounceEase * 1.6;
         const catX = (1 - pounceEase) * 44;
         const catY = (1 - pounceEase) * -38;
         const catRot = (1 - pounceEase) * -7;
-        const hoverBlend = smoothstep(0.74, 0.90, act3Local);
+        const hoverBlend = smoothstep(0.74, 0.90, act2Local);
         const catHoverBob = hoverBlend * Math.sin(timeSec * 3.8) * 3.5;
 
-        act3PouncingCat.style.opacity = smoothstep(0.0, 0.10, act3Local).toFixed(3);
+        act3PouncingCat.style.opacity = smoothstep(0.0, 0.10, act2Local).toFixed(3);
         act3PouncingCat.style.transform = `translate3d(${catX.toFixed(2)}vw, calc(${catY.toFixed(2)}vh + ${catHoverBob.toFixed(2)}px), 0) scale(${catScale.toFixed(4)}) rotate(${catRot.toFixed(2)}deg)`;
 
         // Ground shadow expands & darkens beneath the cat as it descends to the mat
@@ -1468,14 +1417,26 @@
         act3CatShadow.setAttribute('opacity', (0.12 + pounceEase * 0.36).toFixed(3));
 
         // Fleeing mouse scurries ahead toward the bottom-left
-        const mouseScurryX = 160 - act3Local * 58;
-        const mouseScurryY = 680 + act3Local * 18 + Math.abs(Math.sin(timeSec * 14)) * -4;
+        const mouseScurryX = 160 - act2Local * 58;
+        const mouseScurryY = 680 + act2Local * 18 + Math.abs(Math.sin(timeSec * 14)) * -4;
         act3Mouse.setAttribute('transform', `translate(${mouseScurryX.toFixed(1)}, ${mouseScurryY.toFixed(1)})`);
 
-        // Act III narrative card fades in cleanly once the room establishes
-        const act3CardAlpha = smoothstep(0.04, 0.20, act3Local);
-        act3CardWrapper.style.opacity = act3CardAlpha.toFixed(3);
-        act3CardWrapper.style.transform = `translate3d(0, ${((1 - act3CardAlpha) * 14).toFixed(1)}px, 0)`;
+        // Act II narrative card fades in cleanly once the room establishes
+        const act2CardAlpha = smoothstep(0.04, 0.20, act2Local);
+        act3CardWrapper.style.opacity = act2CardAlpha.toFixed(3);
+        act3CardWrapper.style.transform = `translate3d(0, ${((1 - act2CardAlpha) * 14).toFixed(1)}px, 0)`;
+
+        // ---------------------------------------------------------------------
+        // 4. ACT III: THE TEMPLE & THE HEARTH (0.585 - 0.76)
+        // ---------------------------------------------------------------------
+        const act3In = smoothstep(0.585, 0.62, p);
+        const act3Out = 1 - smoothstep(0.735, 0.765, p);
+        const act3Alpha = act3In * act3Out;
+
+        act3Layer.style.opacity = act3Alpha.toFixed(3);
+        act3Layer.style.visibility = act3Alpha <= 0.01 ? 'hidden' : 'visible';
+        act3Layer.style.display = act3Alpha <= 0.01 ? 'none' : 'block';
+        act3Layer.style.zIndex = act3Alpha > 0.01 ? '28' : '20';
 
         // ---------------------------------------------------------------------
         // 5. ACT IV: THE SHIP'S RATTERS (0.74 - 0.88)
